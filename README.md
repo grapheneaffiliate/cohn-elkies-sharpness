@@ -1,12 +1,22 @@
-# Sharpness of the Cohn–Elkies bound in dimensions at least three
+# The 8-and-24 theorem
+
+For sphere packing in dimensions three and higher, the **Cohn–Elkies bound is sharp exactly in dimensions 8 and 24**.
 
 **Timothy McGirl** · 27 December 2026 · Version 1.0.0 · Lean 4.37.1
 
 [Read the paper (PDF)](https://zenodo.org/records/25682963/files/8and24-v1.0.0.pdf?download=1) · [Download the proof (ZIP)](https://zenodo.org/records/25682963/files/8and24-v1.0.0.zip?download=1) · [Zenodo record](https://doi.org/10.5281/zenodo.25682963) · [Citation](CITATION.cff)
 
-## The classification
+[Theorem in Lean](Lean/SharpPair.lean) · [Definitions and quantifiers](Lean/ExplicitClassification.lean) · [Proof guide](THEOREMS.md) · [Verification record](audit/RUNS.md)
 
-**Among dimensions three and higher, the Cohn–Elkies bound is sharp exactly in dimensions 8 and 24.**
+## Why other dimensions appear in the proof
+
+The proof has two parts. It shows that the $E_8$ and Leech lattices
+attain the bound in dimensions 8 and 24. It also rules out equality
+in every other dimension from 3 onward. The published paper’s title,
+*Sharpness of the Cohn–Elkies bound in dimensions at least three*,
+describes the full range of that comparison.
+
+## Exact statement
 
 For every integer $d\geq3$ and separation $r>0$, let $D_d(r)$ denote
 the supremum of upper number densities of $r$-separated point sets in
@@ -30,8 +40,6 @@ In every other dimension in this range the bound is strictly above the
 optimum. The classification determines neither the size of that gap nor
 the optimal density in those other dimensions. Dimension two is outside
 the statement.
-
-[Formal theorem](Lean/SharpPair.lean) · [Full definitions and quantifiers](Lean/ExplicitClassification.lean) · [Theorem ledger](THEOREMS.md) · [Verification record](audit/RUNS.md)
 
 ## Definition of the bound
 
@@ -114,8 +122,8 @@ build directory, retrieves pinned dependencies, builds all 1,639 local
 modules with Lake and checks 2,493 explicit axiom reports. It traverses
 the proof dependencies of every local theorem, replays the modules
 with `leanchecker`, runs 15 supplementary arithmetic checkers, repeats
-nine probes from the blind source review and tests intentional errors. It also builds the paper twice and compares
-the bytes. The last line of a successful run begins
+nine probes from the blind source review and tests intentional errors.
+It also builds the paper twice and compares the bytes. The last line of a successful run begins
 `PASS release verification`. An incomplete run has no passing status.
 
 To save a copy of the manuscript separately, run
@@ -160,7 +168,7 @@ Timothy McGirl (2026). *Sharpness of the Cohn–Elkies bound in dimensions at
 least three*. Version 1.0.0, preprint and Lean 4 proof. Zenodo.
 [doi:10.5281/zenodo.25682963](https://doi.org/10.5281/zenodo.25682963)
 
-[Citation file](CITATION.cff) · [Release](https://github.com/grapheneaffiliate/8-and-24/releases/tag/v1.0.0) · [Manuscript source](paper/classification.tex) · [Attribution](NOTICE)
+[Citation file](CITATION.cff) · [GitHub release](https://github.com/grapheneaffiliate/8-and-24/releases/tag/v1.0.0) · [Manuscript source](paper/classification.tex) · [Attribution](NOTICE)
 
 All rights reserved in original material as detailed in [LICENSE](LICENSE).
 Third-party code and data keep their [own terms](NOTICE), including
