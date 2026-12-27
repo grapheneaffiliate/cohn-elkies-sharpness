@@ -1,0 +1,822 @@
+\section{From equality to a periodic set}\label{sec:geometry}
+\subsection{A finite comparison with a buffer}
+For $f\in\mathcal S_r$, write $m=\ft f(0)$ and $a=f(0)/m$. Fourier
+inversion gives $f(0)>0$, since $\ft f$ is continuous, nonnegative
+and positive at the origin. Given $s\subset\BR_R(0)$ finite and
+$r$-separated, use the signed measure
+\[
+  \nu=\sum_{x\in s}\delta_x-a\,1_U\,dx,\qquad U=\BR_{R+r}(0).
+\]
+Fourier inversion gives
+$\iint f(x-y)\,d\nu(x)\,d\nu(y)=\int\ft f\,|\ft\nu|^2\geq0$.
+All integrals exist by the Schwartz bounds and finiteness of $\nu$.
+For each $x\in s$ and $y\notin U$ one has $|x-y|\geq r$, whence
+$\int_U f(x-y)\,dy\geq m$. For the background interaction,
+\[
+ \frac1{\vol U}\int_U\int_U f(x-y)\,dy\,dx
+   =\int f(z)\frac{\vol(U\cap(U+z))}{\vol U}\,dz\longrightarrow m.
+\]
+The ratio is at most one and tends to one for fixed $z$, by including
+the concentric ball of radius $R+r-|z|$ for sufficiently large $R$.
+The majorant is $|f|$. The error in this limit is independent of $s$.
+With $N=\#s$ and $\Delta=Nf(0)-\sum_{x,y\in s}f(x-y)$, expansion gives
+\[
+ 0\leq \Delta,\qquad
+ N f(0)+\Delta+\int\ft f\,|\ft\nu|^2
+ \ \leq\ a^2\vol U\,(m+o(1)).
+\]
+Indeed the cross term subtracted in the energy is at least $2aNm$
+before subtraction. Off the diagonal $f(x-y)\leq0$. Dividing by
+$f(0)v_d(R)$, using $v_d(R+r)/v_d(R)\to1$, then taking the upper
+limit for each packing proves $D_d(r)\leq a$. Taking the infimum
+proves the asserted bound~\cite{CE}. The two nonnegative terms retained
+above explain why one can obtain simultaneous estimates in space and
+frequency. One must keep the quantifiers in the bulk limit when $f$
+varies.
+\checkref{In \src{Sharpness/}, see \src{CECross.lean},
+\src{CEBulk.lean}, \src{CEEnergy.lean}, \src{CEWindow.lean} and
+\src{CEProof.lean}. The terminal result is \src{cohn_elkies}.}
+
+\subsection{A scale and two small dimensions}
+The test set is nonempty. A smooth nonnegative bump of sufficiently
+small support convolved with its reflection supplies a test, with a
+radial bump giving radiality. The proof of \src{lp_pos} gives
+$\LP_d(r)\geq 1/v_d(r)>0$. In fact $f(x)\leq f(0)$ by Fourier
+inversion, and the exterior sign gives $m\leq v_d(r)f(0)$.
+Dilation and its inverse show that $\LP_d(s)=(r/s)^d\LP_d(r)$.
+The same relation holds for $D_d$. Thus with
+$u=\LP_d(1)^{1/d}$ we have $\LP_d(u)=1$, and it suffices to examine
+$D_d(u)=1$.
+
+At separation 2 the certificates give the following strict comparisons.
+The middle column is a bound on the fraction, and the right column
+is a bound on number density in the Fourier program.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+ d & v_d(1) D_d(2) & \LP_d(2)\\ \midrule
+ 3 & <770271/10^6 & >18398089/10^8\\
+ 4 & <636108/10^6 & >12914461/10^8
+\end{array}
+\]
+The volume factors are $4\pi/3$ and $\pi^2/2$. Multiplying the right
+lower bounds by these factors gives numbers strictly larger than the
+respective middle bounds. Even the rational substitution
+$\pi>31415/10000$ suffices for these two scalar comparisons. For the
+packing side the three-point method of Cohn, de Laat and
+Salmon~\cite{CdLS} uses positive semidefinite and polynomial
+certificates. For the Fourier side the discrete reductions
+of Li~\cite{Li} use exact mass, support and transform checks.
+The comparison in Lean includes these steps. Neither printed numerical
+output from optimization nor an assumption of optimality of a proposed
+witness is required.
+\checkref{\src{LowExact.lean}, \src{SosUpper3.lean} and
+\src{SosUpper4.lean}. The sources \src{Low*} and \src{Sos*} contain
+the data and proofs of the comparisons.}
+
+\paragraph{The two different certificates.}
+For the Fourier lower bounds let $m,q$ be positive integers with
+$q\leq m^2$. Use finitely many nonnegative weights $w_i$ on
+integer vectors $x_i$ with coordinates between $-m/2$ and $m/2$.
+One distinguished vector is zero with weight $(\sqrt q/2)^d$.
+Require $|x_i|^2\geq q$ for the others and
+\[
+  \sum_i w_i\cos(2\pi\langle k,x_i\rangle/m)\geq0
+  \qquad(k\in(\Z/m\Z)^d).
+\]
+For a test $f$ at separation two sum $w_i f(2(x_i+mz)/\sqrt q)$
+over $i$ and $z\in\Z^d$. Centered coordinates and $q\leq m^2$
+make every nonorigin term nonpositive. On the Poisson side,
+taking real parts gives a sum of nonnegative terms, with the
+zero term $(\sqrt q/(2m))^d \ft f(0)\sum_i w_i$. Thus
+$\LP_d(2)\geq\sum_i w_i/m^d$. For $d=3,4$ the respective pairs
+$(m,q)$ are $(53,89)$ and $(30,66)$. The total weights divided by
+the origin weight are
+\[
+ \frac{18805507814054012835}{2^{56}},
+ \qquad \frac{27686827223291923584}{2^{56}} .
+\]
+The check expands sign orbits. Summing over independent signs
+replaces each cosine of a sum by a product of cosines. With
+$D=2^{52}$ each table entry has absolute value at most $D$ and
+differs from the corresponding scaled cosine by at most two.
+Telescoping the product bounds its error by $2d D^{d-1}$.
+The integer transform check reserves this error times a bound on
+the total integer mass before accepting a nonnegative coefficient.
+\checkref{\src{Sharpness/LiDiscrete.lean}, \src{LowSigns.lean},
+\src{LowCosTable.lean}, \src{LowError.lean}, \src{LowTop.lean} and
+\src{LowExact.lean}.}
+
+For the packing upper bounds let $r_0=\sqrt{A/(S\pi)}$ with
+$S=2^{640}$ and the appropriate positive integer $A$ in the
+certificate. Use a radial polynomial times a Gaussian $h$ with
+nonnegative transform and $\ft h(0)>0$, nonpositive beyond the
+outer cutoff $\sqrt{B/(S\pi)}$. A positive semidefinite kernel $K$
+on displacements has the following two properties.
+\begin{align*}
+ h(v)+K(0,v)+K(v,0)+K(v,v)&\leq0
+                         &&(|v|\geq r_0),\\
+ K(v,w)&\leq0 &&(|v|,|w|,|v-w|\geq r_0).
+\end{align*}
+For a fixed center of a finite $r_0$-separated set, sum $h$ over
+displacements to all centers, including zero. Add the nonnegative
+sum of $K$ over all ordered pairs of these displacements. The two
+inequalities leave an upper bound $h(0)+K(0,0)$. Summing over
+centers and using the buffered comparison with the outer cutoff
+gives $D_d(r_0)\leq(h(0)+K(0,0))/\ft h(0)$. Scaling converts this
+to the middle column of the table.
+
+For clarity about precision, the kernel is a sum of radial
+correlations times positive semidefinite angular polynomials,
+multiplied at each argument by a truncated Gaussian. On the active
+triple region put $x=\pi|v|^2$, $y=\pi|w|^2$ and
+$t=\pi\langle v,w\rangle$. Then
+\[
+ A\leq Sx,Sy\leq B,\qquad t^2\leq xy,\qquad
+ A\leq S(x+y-2t),\qquad |x|,|y|,|t|\leq16.
+\]
+For the angular and radial polynomial sum $P(x,y,t)$ the checked
+residual is $2^{512}P+G+2^{1688}$ with $G$ a sum of squared
+polynomials times nonnegative region factors. Its absolute value
+is bounded by $19^3\,2^{1588}16^{18}<2^{1688}$, giving $P<0$.
+For the single-displacement inequality the remaining exponential
+multiplies a nonnegative diagonal. The certificate bounds it above
+using the even Taylor polynomial of order $48$ at the inner cutoff,
+with the exponential at that cutoff bounded by reciprocating a
+positive partial sum through order $180$. The code checks both
+directions of the residual enclosure and the sign needed for this
+exponential substitution.
+\checkref{\src{SosPack.lean}, \src{SosDensity.lean}, \src{SosKernel.lean},
+\src{SosRegion.lean}, \src{SosTaylor.lean}, \src{SosLink.lean} and
+\src{SosExact.lean}.}
+
+\subsection{Selecting the right equality configuration}\label{sec:select}
+For the remainder of the necessity proof let $d\geq5$ and $D_d(u)=1$.
+A neighborhood $U$ is excludable at scale $u$ if there is $b>0$
+such that for every $\eta>0$ a test $f\in\mathcal S_u$ has
+$\ft f(0)=1$, $f(0)<1+\eta$ and $f(x)\leq-b$ throughout
+$U\cap\{|x|\geq u\}$. A vector is persistent if it belongs to no
+open excludable neighborhood. The constant $b$ is chosen before
+$\eta$.
+
+\paragraph{An optimizer and its approximants.}
+Choose $f_j\in\mathcal S_u$ with $\ft f_j(0)=1$ and
+$1\leq f_j(0)\to1$. Discard initial terms so $|f_j|\leq f_j(0)\leq2$.
+Both sequences $f_j,\ft f_j$ have uniformly small $L^1$ tails.
+For the first, take a compactly supported smooth nonnegative radial
+positive definite function $v$, normalized to one at zero, dilated
+so $1-v\leq\eta$ on $\BR_u(0)$. Such functions come from
+autocorrelation. Since $v\leq1$, $B_d(u)=1$ implies
+$\int vf_j\leq f_j(0)$, by testing $vf_j$ when its integral is
+positive. If $v$ is supported in the closed ball of radius $L>u$,
+then the exterior sign yields
+\[
+ \int_{|x|>L}|f_j(x)|\,dx
+   \leq \int(v-1) f_j + 2\eta v_d(u)
+   \leq f_j(0)-1+2\eta v_d(u).
+\]
+For the other tail, convolve $f_j$ with a nonnegative radial smooth
+autocorrelation $\kappa$ of integral one supported in the closed
+$t$-ball. Since $0\leq\ft\kappa\leq1$ and $\ft\kappa\leq1/2$ past
+some $L_t$, we have
+\[
+ \frac12\int_{|\xi|>L_t}\ft f_j(\xi)\,d\xi
+   \leq f_j(0)-(\kappa*f_j)(0)
+   \leq f_j(0)-(u/(u+t))^d .
+\]
+Here the convolution is feasible at $u+t$ with integral one.
+Choose $\eta,t$ small first, then $j$ large. Increasing the cutoff
+radii handles the finitely many earlier terms.
+
+The second tail bound and $\int\ft f_j=f_j(0)$ give equicontinuity
+of $f_j$ by inversion, splitting the integral into bounded frequencies
+and the tail. Compact convergence along a subsequence gives a
+continuous radial limit $f$. The first tail bound gives $L^1$
+convergence, hence uniform convergence of transforms. The transform
+tail bound then gives $L^1$ convergence of the transforms as well.
+In particular $f(0)=\ft f(0)=1$, $\ft f\geq0$, and $f\leq0$ on
+$|x|\geq u$. A strictly negative value at a persistent vector of
+length at least $u$ would make a neighborhood excludable by the
+same convergent sequence. Thus $f$ vanishes there.
+\checkref{In \src{Sharpness/}, see \src{CEPhysicalTail.lean},
+\src{CESpectralTight.lean}, \src{CEEquicont.lean}, \src{CEOptimal.lean}
+and \src{CEDualApprox.lean}.}
+
+\paragraph{Dense windows with persistent differences.}
+Fix a radius $L>0$ and $0<a<1$. We seek a finite $u$-separated
+set of more than $a v_d(L)$ points in the closed $L$-ball with
+only persistent nonzero differences. For a finite nonempty list
+of excludable open sets their union is excludable. Indeed average
+the normalized tests at the same tolerance, using the smallest
+negativity constant divided by the list size and the exterior
+sign of every test. Let $b$ be the resulting constant.
+
+For every $\epsilon>0$ take a fixed test of cost at most
+$1+\epsilon$ from this union condition. Equality of the density
+supremum to one gives a sequence of finite $u$-separated sets in
+balls of radii $T\to\infty$ with counts $(1+o(1))v_d(T)$. One may
+take a different packing at each stage. The upper bound for finite
+sets follows by first keeping a test fixed and then approaching the
+infimum. The buffered estimate bounds the limsup of the number of
+offending ordered pairs divided by $v_d(T)$ by
+$(1+\epsilon)\epsilon/b$. Here $m=1$ and every such pair costs at
+least $b$ in $\Delta$. Delete at most one point per offending pair.
+Averaging the remaining count in balls of radius $L$ over centers
+in $\BR_{T+L}(0)$ gives the remaining count times
+$v_d(L)/v_d(T+L)$. Choose $\epsilon$ small enough and then $T$
+large enough that this exceeds $a v_d(L)$. Translate a successful
+ball to zero. The empty list requires no deletion.
+
+Keep just $\lfloor a v_d(L)\rfloor+1$ points. The space of such
+ordered separated tuples in the closed ball is compact. Avoiding
+each open set on every nonzero difference is closed in this space.
+The finite intersection property now supplies the desired tuple
+for all exclusions. In particular there are finite sets $s_j$ in
+closed balls of radii $R_j\to\infty$ with persistent differences
+and $\#s_j/v_d(R_j)\to1$. This part needs no assumption that a
+maximizer of the original density problem exists.
+\checkref{\src{Sharpness/CEPersistent.lean}, \src{Sharpness/CESmallLoss.lean},
+\src{Sharpness/CECommon.lean} and \src{Sharpness/CESpecial.lean}.}
+
+\paragraph{Simultaneous spatial and spectral conditions.}
+The selected $u$-separated set $X$ has persistent nonzero differences,
+so $f$ vanishes on each of them. It satisfies two more conditions.
+For every $z\in\R^d$ and every finite $s\subset X$ containing
+$X\cap\overline{\BR}_u(z)$ one has
+\begin{equation}\label{eq:solid}
+ 1\leq\sum_{x\in s} f(z-x).
+\end{equation}
+In particular each $z$ is within distance strictly less than $u$ of
+a point of $X$, by the exterior sign. For every smooth compactly
+supported $\phi$ supported where $\ft f>0$ one also has
+\begin{equation}\label{eq:spec}
+ \sum_{x\in X}\ft\phi(x)=\phi(0).
+\end{equation}
+Here support means the closed support, and the series is absolutely
+convergent by separation and rapid decay.
+
+We explain the two requirements by a common energy argument.
+For $U_j=\BR_{R_j+u}(0)$, set
+$\mu_j=\sum_{x\in s_j}\delta_x-1_{U_j}\,dx$.
+The comparison at the start of Section~\ref{sec:geometry} applies
+to the optimizer itself by integrability on both sides, continuity
+and Fourier inversion. All off-diagonal interactions vanish. Thus
+\[
+ \int \ft f|\ft\mu_j|^2=o(v_d(R_j)).
+\]
+For any fixed test $\phi$ as in \eqref{eq:spec},
+$|\phi|^2\leq C_\phi\ft f$ by compactness. Plancherel gives
+\[
+  \int\left|\int\ft\phi(x-y)\,d\mu_j(x)\right|^2dy
+      \leq C_\phi\int\ft f|\ft\mu_j|^2 .
+\]
+Also $\|f*\mu_j\|_2^2\leq\|\ft f\|_\infty\int\ft f|\ft\mu_j|^2$.
+For any fixed $M>0$ the average over $y\in\BR_{R_j/2}(0)$ of
+$\int_{\BR_M(y)}|f*\mu_j|^2$ tends to zero, by Fubini and the
+volume ratio. Add to this average the mean squared errors of any
+finite list of spectral tests. Some common translate has all these
+errors arbitrarily small. Throughout the translated $M$-ball the
+background convolution with $f$ tends to one by its integrable tail.
+The background term for each spectral test tends to $\phi(0)$ by
+inversion and the integrable tail of $\ft\phi$.
+
+Take a limit of the translated sets, directed by increasing finite
+lists, increasing $M$ and decreasing error tolerances. The needed
+compactness follows, for example, by taking closed subsets in the
+one-point compactification of $\R^d$ after adjoining infinity.
+The compact space of nonempty closed subsets there admits a converging
+subnet. Remove infinity in the limit. Separation ensures that each
+limit point is represented by one nearby point eventually and that
+no additional point persists in a compact region disjoint from
+the limit. The nonzero differences remain persistent, since the
+nonpersistent set is open. The sums in \eqref{eq:spec} pass to the
+limit by rapid decay and uniform polynomial counting bounds.
+
+If \eqref{eq:solid} failed for $z,s$, it would fail by a positive
+margin on a small open ball about $z$ for the corresponding finite
+points of all sufficiently late translates. All omitted points
+are at distance greater than $u$ from $z$ in the limit. Local
+finiteness and compact convergence allow us to keep them outside
+the $u$-ball of every point in this smaller open ball. They contribute
+nonpositively. This contradicts convergence to one in local $L^2$
+of the translated potential. The Lean proof organizes the lower
+estimate first on finite patches by a net of probes and an averaging
+penalty, then uses the common translate for the spectral tests.
+Both arguments select a configuration adapted to equality. They
+impose no local identities on an arbitrary upper-density maximizer.
+\checkref{In \src{Sharpness/}, see \src{CEEqualityData.lean}, \src{CEQuiet.lean},
+\src{CEProbe.lean}, \src{CENearFull.lean} and \src{CEContactFamily.lean}.
+See also \src{HorSolid.lean}, \src{HorParseval.lean}, \src{HorAverage.lean},
+\src{HorSeriesLimit.lean}, \src{solid_spectral} in \src{HorSelection.lean}
+and \src{PerData.lean}.}
+
+\paragraph{Why high frequencies are available.}
+The positive set of $\ft f$ is unbounded. Otherwise restricting $f$
+to a line through zero gives an entire function of exponential type
+by Fourier inversion. Its value at zero is one. Jensen's formula
+on a circle of radius between $2T$ and $3T$ avoiding zeros then
+bounds its count of zeros up to radius $T$ by $O(1+T)$.
+
+On the other hand choose distinct $p,q\in X$. For $|z|=T$ the
+quantity $|z-p|^2-|z-q|^2$ ranges over an interval of length
+$4T|p-q|$, since it is affine with linear part $2(q-p)$ and
+$d\geq2$. Replacing $z$ by a center $x$ within $u$ changes this
+quantity by at most $2u|p-q|$. The possible differences therefore
+number at least $T/u$. Both distances used belong to
+$[T-C,T+C]$ with $C=u+\max(|p|,|q|)$, and both are positive
+zeros of the radial profile for $T>C$. There must be at least
+$\sqrt{T/u}$ distinct such zeros in the interval. Using disjoint
+intervals with centers spaced $3C$ apart between $T$ and $2T$
+gives a lower bound of order $T^{3/2}$, a contradiction.
+\checkref{\src{Sharpness/CEAnnuli.lean}, \src{Sharpness/CEAbundant.lean}
+and \src{IntegrableOptimizer.unbounded}.}
+
+\subsection{Why the zero at the separation is simple}
+Write $F(t)=f(te)$ for a unit vector $e$. The integrable optimizer
+has a property stronger than pointwise convergence of test values.
+For any $\eta>0$ and $L>0$ there is a feasible Schwartz test $h$ with
+$\ft h(0)=1$, $h(0)<1+\eta$, $|\ft h-\ft f|\leq\eta$ everywhere and
+$|h-f|\leq\eta$ on the closed ball of radius $L$.
+
+First we need differentiability of $F$ away from zero, without an
+assumption on moments of $\ft f$. Let $W(s)$ be the mean of
+$\cos(s\langle e,\theta\rangle)$ over unit vectors $\theta$ with
+rotation-invariant probability measure. The spherical mean of the
+unit-frequency plane waves is radial. Applying the Laplacian under
+the integral gives $W''+(d-1)W'/s+W=0$ for $s>0$ since each wave
+has Laplacian equal to its negative. Put $\nu=(d-1)/2$,
+$V=s^\nu W$ and $p=1-\nu(\nu-1)/s^2$. Then $V''=-pV$.
+For $s\geq d+1$ we have $0<p\leq1$ and
+\[
+  \frac{d}{ds}\left(V^2+\frac{(V')^2}{p}\right)
+        =-\frac{p'(V')^2}{p^2}\leq0 .
+\]
+Thus $V,V'$ are bounded there. Since $\nu\geq2$, $sW'(s)$ and
+$s^2W(s)$ are bounded there too, and continuity covers the rest of
+$[0,\infty)$. Averaging Fourier inversion now gives
+\[
+ F(t)=\int_{\R^d}\ft f(\xi)W(2\pi t|\xi|)\,d\xi.
+\]
+The derivative of the wave factor is bounded by
+$\sup_{s\geq0}|sW'(s)|/t$ for $t>0$. On every compact subinterval of
+the positive axis an integrable majorant follows from $\ft f\in L^1$.
+
+Next let $u/2\leq q<u$. At most $K=5^d$ points of a $q$-separated set
+can lie in a ball of radius $u$, by comparing disjoint open balls of
+radius $u/4$ with the enclosing ball of radius $5u/4$. Set
+\[
+   c=\frac{1}{4u(1+K)},\qquad b=c(u-q).
+\]
+If $F\leq b$ throughout $[q,u)$, take $h$ as above with
+$(\eta,L)=(b,u)$. For each point of a finite $q$-separated set the
+sum of its $h$-interactions, including itself, is at most
+$A=1+2b(1+K)$. The annulus contributes at most $2bK$ and more
+distant terms are nonpositive. In the buffered comparison use
+background density $A$, interaction sum at most $NA$ and buffer $u$.
+It gives $0\leq NA-2AN+A^2v_d(R+u)(1+o(1))$, hence
+\[
+ (u/q)^d=D_d(q)\leq A=1+\frac{u-q}{2u}.
+\]
+But $(u/q)^d\geq u/q\geq1+(u-q)/u$. Thus for each such $q$ there is
+$t\in[q,u)$ with $F(t)>c(u-q)$. Letting $q$ tend to $u$ and using
+the exterior sign gives $F(u)=0$. The difference quotients along
+these $t$ give $F'(u)\leq-c$. Fix $0<\delta<u$ sufficiently small that
+$F<0$ on $(u,u+\delta)$. Every nonzero difference in $X$ therefore
+has length $u$ or length at least $u+\delta$.
+\checkref{\src{Sharpness/CEDualApprox.lean}, \src{GeoODE.lean},
+\src{GeoAction.lean}, \src{GeoScaled.lean}, \src{GeoDiff.lean},
+\src{GeoSteep.lean} and \src{GeoGap.lean}.}
+
+\subsection{From contacts to bounded paths}
+Call points at distance $u$ contacts. Fix $x\in X$ and a vector $v$.
+Apply \eqref{eq:solid} at $x+tv$ for small $|t|$. The self term
+is at most $1$, and terms from noncontacts other than $x$ are
+nonpositive by the gap. The sum over contacts has a minimum of zero
+at $t=0$. Its derivative there is
+\[
+   \frac{F'(u)}u\left\langle v,\sum_{|x-y|=u}(x-y)\right\rangle=0 .
+\]
+The vector sum vanishes since this holds for all $v$ and $F'(u)<0$.
+Moreover $f(z)<1$ for $z\ne0$, because $\ft f$ is positive near zero
+and the cosine in inversion is strictly below one on an open subset
+there. For any unit vector $e$, \eqref{eq:solid} at $x+\delta e$ then requires a point
+$y\ne x$ at distance less than $u$ from $x+\delta e$. It is a contact
+by the gap, and expansion of the squared distance yields
+$\langle e,y-x\rangle>\delta/2$.
+
+The next argument prevents distinct contact components from passing
+close to one another. For finite $T\subseteq S\subset X$ and a shift
+$v$, include in $S$ all points of $X$ within $u$ of $T+v$. Then
+\[
+   \sum_{x\in T,\ y\in S\setminus T} f(x-y+v)\geq0.
+\]
+Indeed the sum with $y\in S$ is at least $\#T$. The sum with
+$y\in T$ is at most its value $\#T$ at $v=0$, since its Fourier
+integral multiplies the nonnegative weight
+$\ft f(\xi)|\sum_{x\in T}\exp(2\pi i\langle x,\xi\rangle)|^2$
+by a cosine. A common finite $S$ works for any finite list of shifts.
+
+Fix $B>0$. We construct a nonnegative linear combination $H$ of
+finitely many translates of $f$, nonpositive beyond radius
+$u+\delta$ inclusive and at most $-1$ on $[u+\delta,B]$ in radius.
+For $b\geq u+\delta$ and $b\leq |z|\leq b+\delta/2$, translate $z$
+along its radius to length $u+\delta/2$ by a shift of length at most
+$b-u$. This shift makes $f$ strictly negative at $z$ and leaves the
+translated function nonpositive throughout $|w|\geq b$. Compactness
+gives finitely many such shifts covering the shell by strict
+negativity. Scale their sum to be at most $-1$ on it. Start at
+$b=u+\delta$ and advance by $\delta/2$. At each step multiply the
+previous sum by $1+C_b$, where $C_b\geq0$ bounds the new summand
+above on $|w|\leq b$, before adding the new summand. This retains
+every earlier inequality and ends after finitely many steps.
+
+Take $C>0$ bounding $H$ above on contacts. Let $U_j$ be the vertices
+reachable from $x$ in at most $j$ contact steps. Suppose each point
+of $T=U_j$ has a neighbor within distance $B$ outside $U_{j+1}$.
+Include these neighbors and the points needed by the shifts in $S$.
+Each row of the cut sum for $H$ contains a term at most $-1$. Positive
+terms can only come from contacts across the cut, with at most $K$
+incident on any one endpoint. Thus
+\[
+   0\leq \sum_{a\in U_j,\ b\in S\setminus U_j} H(a-b)
+     \leq CK\#(U_{j+1}\setminus U_j)-\#U_j.
+\]
+This would force growth by a factor $1+1/(CK)$ at every such step.
+But $\#U_j\leq(2j+1)^d$ by separation. For a uniform finite $n$ there
+must therefore be a $z\in U_n$ whose entire closed $B$-neighborhood
+in $X$ is contained in $U_n$.
+
+Choose $B=(u^2+1)/\delta$. From any point farther than $B$ from $z$,
+take a contact with projection greater than $\delta/2$ toward $z$.
+The squared distance drops by more than one. A point within $D$ of
+$x$ starts within $D+nu$ of $z$, so reaches $U_n$ within
+$\lceil(D+nu)^2\rceil$ steps. Reversing paths gives a uniform bound
+on the contact distance to $x$. In a finite patch the proof is made
+with room for these steps, the finitely many shifts and their
+$u$-neighborhoods.
+\checkref{\src{GeoStar.lean}, \src{GeoBalance.lean}, \src{GeoCut.lean},
+\src{GeoShell.lean}, \src{GeoPrice.lean}, \src{GeoMark.lean},
+\src{GeoHub.lean}, \src{GeoDescent.lean} and \src{GeoConnect.lean}.}
+
+\subsection{Detection of symmetric deformations}
+There exist $T_0,\eta>0$ such that in each ball of radius $T\geq T_0$
+and for each symmetric operator $H$ of norm one, there is a contact
+vector $v$ between points in the ball with
+$|\langle Hv,v\rangle|>\eta$. We give the two estimates that make
+this uniform in both the center and $H$.
+
+First, large balls contain at least $(1-o(1))v_d(T)$ points. Integrate
+\eqref{eq:solid} over the concentric ball of radius $T-u$ with $S$
+the points in the ball of radius $T$. For fixed $L>u$ the integral
+from each point at distance at most $T-u-L$ from the center is at most
+$1+\int_{|z|\geq L}|f(z)|\,dz$, since $\int f=1$. Each remaining point
+contributes at most $\int|f|$. There are $O_{L,u,d}(T^{d-1})$ such
+points by disjoint balls of radius $u/2$ in an enlarged boundary
+shell. Let $T$ tend to infinity and then $L$ tend to infinity.
+The Lean proof uses a tapered weight for the same lower estimate.
+
+Second, for $0<\beta<1$ no linear map $A$ with $|Av|\geq |v|/2$
+and $|\det A|\leq\beta$ can keep such a large patch $u$-separated.
+Choose $b>1$ with $b\beta<1$. There is a fixed large $W$ such that
+every ball of radius $W$ contains at most $b v_d(W)$ $u$-separated
+points, by the finite buffered estimate and $\LP_d(u)=1$.
+Integrate the count of deformed patch points within $W$ of a varying
+center. All the contributing centers lie in the image under $A$ of
+the original ball enlarged to radius $T+2W$, since
+$\|A^{-1}\|\leq2$. Thus the count $N$ of patch points satisfies
+$N v_d(W)\leq b v_d(W)\beta v_d(T+2W)$, contradicting the lower
+estimate for all sufficiently large $T$.
+
+Choose $0<t\leq1/2$ with $(1-t)(u+\delta)\geq u$. The eigenvalues
+$\lambda_i$ of $H$ have maximum absolute value one, so
+\[
+ |\det(I+tH)\det(I-tH)|=\prod_i(1-t^2\lambda_i^2)\leq1-t^2 .
+\]
+One sign gives determinant at most $1-t^2/8$ in absolute value.
+Fix $k>1$ close enough to one that $\beta=k^d(1-t^2/8)<1$ and then
+choose $\eta>0$ so $k^2(u^2-2t\eta)\geq u^2$. If every contact in
+the ball had $|\langle Hv,v\rangle|\leq\eta$, the map
+$A=k(I\pm tH)$ with that sign would preserve separation for contacts
+by expanding the squared norm, and for all other pairs by the gap.
+It also has $|Av|\geq|v|/2$, giving the forbidden compression.
+\checkref{\src{GeoDense.lean}, \src{GeoCompress.lean},
+\src{GeoVolume.lean}, \src{GeoSpan.lean} and \src{equality_regular}.}
+
+\subsection{Improvement of a local rigid fit}
+We detail how the preceding geometric properties lead to a
+determining ball. Consider all translates and orthogonal images of
+the selected configuration, with the same constants. They still
+satisfy \eqref{eq:solid} and \eqref{eq:spec}. Under translation the
+spectral test acquires a phase equal to one at zero, and an orthogonal
+change preserves $\{\ft f>0\}$ by radiality.
+
+Two configurations match on a ball with tolerance $q$ if every
+point of either in the ball has a mate in the other at distance at
+most $q$, allowing the mate to be slightly outside. Fix
+$0<q<\min(1,u/8,\delta/8)$. Mates are unique and reciprocal where
+both are tested. Away from the boundary by more than $2u$ they
+identify contact stars. A contact maps to distinct points at
+distance at most $u+2q<u+\delta$, hence to a contact. Conversely
+each contact of a mate can be matched back and the same distance
+test applies. Both the positions and their mates are harmonic on the
+interior contact graph. Here harmonicity means the sum of increments
+to all neighbors is zero. For the positions this is contact balance.
+
+The key improvement has an arbitrarily small factor $\epsilon>0$.
+For sufficiently large $R$, if a motion fits the mates on a ball
+of radius $6R$ with error at most $b$, $0<b\leq2$, a new motion
+fits on the concentric ball of radius $R/32$ with error at most
+$b\epsilon$. We require the harmonic equations and contact
+correspondence on the large ball, taking an extra fixed margin in
+the original match. Move its center to zero and undo the proposed
+motion on the mates. They then have the form $x+bw(x)$ with
+$|w|\leq1$. For contact vector $v=y-x$ and
+$\Delta w=w(y)-w(x)$ the length equation gives
+\begin{equation}\label{eq:strain}
+   \langle v,\Delta w\rangle=-(b/2)|\Delta w|^2 .
+\end{equation}
+
+\paragraph{Interior estimates.}
+For a harmonic field $w$ and a finitely supported scalar cutoff
+$\zeta$ in the harmonic region, summation by parts gives
+\[
+ \sum_{x\sim y}|\zeta_x w_x-\zeta_y w_y|^2
+  =\sum_{x\sim y}(\zeta_x-\zeta_y)^2\langle w_x,w_y\rangle ,
+\]
+each edge counted once. Subtracting gives the sum over $x$ of
+$\zeta_x^2\langle w_x,\sum_{y\sim x}(w_x-w_y)\rangle=0$.
+With $\zeta=1$ on a ball of radius $L$, zero outside radius $3L/2$
+and Lipschitz constant $2/L$, for $L>2u$ this bounds the interior
+edge energy by $C L^{-2}$ times the sum of $|w|^2$ on the ball of
+radius $2L$, by the degree bound. This also applies after subtracting
+any affine field since positions are harmonic.
+
+We will use a reverse estimate for peaks. If a scalar harmonic
+function $h$ on a ball of radius $L>2u$ centered at a vertex $p$
+has $h(p)\geq a>0$ and $h\leq M$, maximize
+\[
+  L^2h(x)-8M|x-p|^2+\langle v,x-p\rangle
+\]
+over its vertices for each $|v|<aL/2$. Comparison with $p$ puts
+each maximum in the half-radius ball with $h(x)\geq a/2$.
+For a fixed maximizing vertex the losses in this score on moving to
+its neighbors are nonnegative. Their sum is $8Mu^2$ times the degree,
+by the two harmonic identities. If $v,v'$ both select this vertex,
+subtract the losses in a direction of contact projecting more than
+$\delta/2$ along $v-v'$ when $v\ne v'$. It follows that
+$|v-v'|\leq16KMu^2/\delta$. Covering the ball of permitted $v$ by
+these bounded sets of slopes forces at least $c(a,M)L^d$ vertices
+with $h\geq a/2$, with the other parameters fixed. The vector
+version follows by projection along the value at $p$.
+\checkref{\src{FitGreen.lean}, \src{FitEnergy.lean}, \src{FitTilt.lean},
+\src{FitSlope.lean}, \src{FitMaximum.lean} and \src{FitInterior.lean}.}
+
+\paragraph{The limiting strain.}
+We give a compactness explanation of the improvement. The formal
+proof implements the limiting argument by estimates on differences
+at two scales. Suppose improvement fails along $R\to\infty$ for a
+fixed $\epsilon$. Extend $w$ to a field $W_R$ at rescaled position
+$z$ by using the value at a nearest vertex to $Rz$, with measurable
+tie breaking. For $|h|\leq1/4$,
+\[
+ \|W_R(\cdot+h)-W_R\|_{L^2(\BR_1(0))}
+       \leq C(|h|+R^{-1}) .
+\]
+In fact the edge energy in $\BR_{2R}(0)$ is $O(R^{d-2})$ by the
+cutoff estimate. For $R|h|\leq u$ the selected vertices are at
+distance at most $3u$ and connected by a bounded number of contact
+steps. A sum of squared edge increments times that number bounds
+the squared difference. Each edge is used only for $Rz$ in a
+fixed-radius neighborhood, so integration costs $O(R^{-d})$ per
+edge. For longer shifts, subdivide into
+$\lceil R|h|/u\rceil$ steps and use the triangle inequality in
+$L^2$. The same energy region suffices for every starting point
+along the segment for large $R$.
+
+Consequently a subsequence converges strongly in $L^2$ on
+$\BR_{3/4}(0)$ to a field $W$. Indeed, convolution with a smooth
+probability kernel of radius $\tau$ changes the fields there by at
+most $C(\tau+R^{-1})$ in $L^2$, and for fixed $\tau$ gives uniformly
+bounded equicontinuous fields. Use compactness for a sequence
+$\tau\downarrow0$ and the Cauchy criterion. The translation bound
+passes to $W$, so its distributional first derivatives are locally
+in $L^2$ by weak compactness of the bounded difference quotients.
+
+At a Lebesgue point $z$ of $DW$ and $|DW|^2$ in the half-radius
+ball set $A=DW(z)$. On $\BR_\tau(z)$ subtract the affine field
+$F_\tau(y)=a_\tau+A(y-z)$ where $a_\tau$ is the mean of $W$ there.
+By the Poincaré inequality the squared residual has integral
+$o(\tau^{d+2})$, since the integral of $|DW-A|^2$ is $o(\tau^d)$.
+Choose $\tau\downarrow0$ and then members of the subsequence so
+$L=\tau R\to\infty$ and the same residual bound holds for $W_R$.
+Writing $w_0(x)=w(x)-F_\tau(x/R)$, we obtain
+\[
+  \sum_{x\in\BR_{L/2}(Rz)} |w_0(x)|^2=o(L^d\tau^2).
+\]
+Indeed on disjoint balls of scaled radius $u/(3R)$ about the
+vertices, the extension takes the vertex value and the change of
+$F_\tau$ is $O_A(1/R)=o(\tau)$. Multiply the integral bound by
+a constant times $R^d$. The cutoff estimate applied to $w_0$
+now gives
+\[
+ \sum_{x\sim y\ \text{in }\BR_{L/4}(Rz)}
+    |R\Delta w-A(y-x)|^2=o(L^d).
+\]
+Averaging over centers in the ball of radius $L/8$ supplies a
+fixed-radius ball, large enough for the symmetric detection estimate,
+on which this sum is $o(1)$. Each edge contributes to that average
+on a set of bounded volume. There $R\Delta w$ is bounded and
+\eqref{eq:strain} implies $\langle Av,v\rangle=o(1)$ uniformly on
+contacts. If the symmetric part of $A$ were nonzero, normalizing it
+would contradict detection. Thus $DW$ is skew almost everywhere.
+
+On the half-radius ball this gives $W(z)=b_0+K_0 z$ with $K_0$
+skew. In distributions each second derivative is zero, since for
+$E_{ij}=\partial_iW_j+\partial_jW_i=0$ we have
+$2\partial_i\partial_jW_l=\partial_iE_{jl}+\partial_jE_{il}
+-\partial_lE_{ij}$. The disjoint-ball comparison now gives a sum of
+squared residuals $o(R^d)$ on the quarter-radius ball in rescaled
+coordinates. The peak estimate applied with radius $R/8$ rules out
+any fixed positive error on $\BR_{R/32}(0)$, because the residual
+is bounded and harmonic. Finally an orthogonal map with expansion
+$I+(b/R)K_0+O_{K_0}((b/R)^2)$ is given by the Cayley transform
+$(I+S)(I-S)^{-1}$ with $S=bK_0/(2R)$. The inverse exists with
+norm at most one since $S$ is skew. With translation $bb_0$, this
+motion fits to error $o(b)+O_{K_0}(b^2/R)=o(b)$, contradicting
+failure of improvement even when $b$ tends to zero.
+\checkref{The finite-scale proof uses \src{FitShift.lean},
+\src{FitUniform.lean}, \src{FitResidual.lean}, \src{FitPocket.lean},
+\src{FitLocalStrain.lean} and \src{FitPairs.lean}. The limiting
+relation and correction are in \src{FitRelation.lean},
+\src{FitSkew.lean}, \src{FitCommon.lean}, \src{FitCayley.lean}
+and \src{FitImprove.lean}.}
+
+\subsection{Exponential matching and local determination}
+We first upgrade the improvement to an estimate with a single motion.
+Fix a sufficiently large $L$. Two motions fitting with error at most
+$b$ on balls of radius $4L$ whose centers $p,p'$ are at most $L$
+apart differ at $z$ by at most
+\[
+  C b(1+|z-p|/L).
+\]
+Indeed the common region contains a ball of radius $2L$ at $p$.
+Choose vertices within $u$ of $p$ and of $p+Le_j$ in the coordinate
+directions. Their difference matrix is $LI$ plus a matrix of norm
+at most $2u\sqrt d$, giving inverse norm at most $2/L$ for
+$L\geq4u\sqrt d$. Subtract the two fits at these vertices to bound
+the difference of linear parts and then evaluate at $z$.
+
+If such local fits exist about every center in a ball of radius
+$768L$, use the fit at its center on that whole ball. Subdivision
+into at most $768$ segments of length at most $L$ and the preceding
+bound show that the error is at most $C_0 b$, with $C_0\geq1$
+independent of $L$. Apply the improvement with $R=128L$ and
+$\epsilon=1/(2C_0)$. In this order $C_0$ is fixed first, then $L$
+is chosen large enough for improvement, and $q$ small enough that
+$C_0q\leq2$. The result is a fit to error $b/2$ on the central
+$4L$-ball. Starting from the identity motion, induction gives local
+fits of error $q2^{-j}$ at depth at least $A_0+Wj$ in the original
+matching ball, taking $A_0$ to cover the initial $4L$ and contact
+margins and $W\geq768L$.
+
+Use the deepest such fit at the origin as the common motion. To
+compare it to a fit at $z$, traverse the segment from $z$ to zero
+in steps of length $L$ with a possibly shorter last step. At the
+$j$-th step before the end, depth has increased by $jL$. Applying
+the overlap bound at $z$ and summing costs at most a constant times
+the local error bound at $z$, since
+$\sum_{j\geq0}(1+j)2^{-jL/W}<\infty$. With both sets rooted at
+zero, the origin mates to itself, so dropping the translation costs
+only the root error. Orthogonal maps preserve radii. For the reverse
+match a mate loses at most $q$ in depth and is reciprocal. Absorb
+the fixed factors by increasing the initial depth to $A$. Thus on a
+ball of radius $R$ one orthogonal correction gives two-way errors
+at most $q2^{-j}$ on every concentric ball of radius $R-A-Wj$.
+\checkref{\src{FitBoost.lean}, \src{FitOverlap.lean}, \src{FitGlue.lean},
+\src{FitDecay.lean}, \src{FitRoot.lean}, \src{FitOne.lean},
+\src{FitAlign.lean} and \src{OrbControl.lean}.}
+
+\paragraph{Uniqueness from a half-space.}
+Suppose two separated configurations $X_1,X_2$ satisfying
+\eqref{eq:spec} have these two-way errors at heights
+$\langle e,x\rangle<-A-Wj$, with $e$ a unit vector. Pair their
+sufficiently deep negative tails using the unique mates. The pairs
+are disjoint, since $2q<u$, and all unpaired points have height
+bounded below. The length of a pair at height $t$ is at most
+$C e^{ct}$ for some $c>0$, by taking the largest applicable $j$.
+
+Fix $L>0$. The open radial set $\{\ft f>0\}$ contains an annulus
+about some sphere of radius greater than $L$. Choose a smooth
+frequency bump $\phi$ of integral one supported in a ball about zero
+of radius less than half the annular half-width. For every $|\xi|\leq L$
+the line $\xi+ae$ meets this sphere. The translated bump remains
+in the annulus on an interval of $a$. Consider the difference of sums
+over $X_1$ and $X_2$ with summand
+\[
+ \ft\phi(x)\exp(-2\pi i\langle\xi,x\rangle)
+                \exp(-2\pi i z\langle e,x\rangle).
+\]
+It vanishes on that interval of real $z$ by \eqref{eq:spec} for the
+translated bump. Group paired terms. For $-b\leq\Im z\leq0$ with
+$0<2\pi b<c$, differentiation of the summand along each pair
+bounds the difference on compact $z$-sets by
+$C_m(1+|x|)^{-m}e^{(c-2\pi b)t}$ for negative $t$.
+The unpaired terms have rapid decay since heights are bounded below.
+Taking $m>d$ gives normal convergence, hence holomorphy in the
+open strip and continuity to its real boundary.
+
+For completeness, take a point $p$ just above the zero interval
+and a disk centered there meeting the real line only inside the
+interval and not reaching the bottom of the strip. On its lower
+cap, divide the difference by $(z-p)^n$. The maximum principle
+bounds the original difference there by its supremum on the cap
+times $(|z-p|/\text{radius})^n$. Letting $n$ tend to infinity and
+using the identity theorem gives zero throughout the strip and at
+$z=0$.
+
+Thus the finite measures $\ft\phi\,\sum_{x\in X_i}\delta_x$ have
+equal transforms for $|\xi|\leq L$. The width of this bump may
+depend on $L$. To detect a missing point, translate it to zero
+in both configurations, preserving the hypotheses after adjusting
+$A$. Choose $\phi\geq0$, so $|\ft\phi|\leq1$ and $\ft\phi(0)=1$.
+Test the measures with $\psi(Lx)$ where $\psi$ is Schwartz,
+$\psi(0)=1$ and $\ft\psi$ is supported in the unit ball.
+The integrals are equal by inversion. Every contribution away from
+zero tends to zero in sum by dominated convergence, using a summable
+bound $C_m(1+|x|)^{-m}$ for $L\geq1$. A missing point is impossible.
+\checkref{\src{HolLayers.lean}, \src{HolJoin.lean}, \src{HolPaired.lean},
+\src{HolHigh.lean}, \src{HolModulate.lean}, \src{HolArc.lean},
+\src{HolTrace.lean}, \src{HolAtom.lean} and \src{HolUnique.lean}.}
+
+\paragraph{Extending the ball.}
+For all sufficiently large $R$, a pair satisfying the corrected
+estimates on the radii $R-A-Wj$ must already match to tolerance
+$q$ on radius $R+1$. If this failed at $R_i\to\infty$, exchange the
+sets if needed and choose a point $x_i$ in the first with no mate
+within $q$ in the second. Then $R_i-A\leq|x_i|<R_i+1$.
+Translate both by $-x_i$ and take a local limit, also arranging
+$x_i/|x_i|\to e$. For any fixed $z$,
+$|x_i+z|-|x_i|\to\langle e,z\rangle$, locally uniformly by
+rationalizing the difference. Points with
+$\langle e,z\rangle<-1-A-Wj$ therefore inherit the two-way
+bound $q2^{-j}$ in the limit. The spectral identities pass to the
+limit by rapid decay. The first limit contains zero and the second
+has no point in $\BR_q(0)$, contrary to half-space uniqueness.
+Iterating extension and correction for rooted sets gives estimates
+on arbitrarily large balls. Extracting a limiting orthogonal map
+and using the error bounds at each fixed point gives exact
+congruence. This is \src{determining_ball}.
+
+\subsection{From motions to translations}
+There are only finitely many rooted congruence classes. Cover a
+determining ball by finitely many sets of diameter less than $q$.
+Two rooted configurations hitting the same sets match on that ball.
+There are only finitely many occupancy patterns. Fix a rooted $X$.
+Two roots with congruent views differ by a symmetry of $X$. Since
+$X$ covers space at distance $u$, the orbit of zero under its
+Euclidean symmetries is relatively dense. Indeed the finitely many
+orbit representatives have bounded distance from zero. The group
+is discrete, since a symmetry sufficiently close to the identity
+fixes $d+1$ affinely independent points of $X$ by separation. Such
+points exist by the covering property.
+
+Write a symmetry as $S=(V,b)$ acting by $x\mapsto Vx+b$, and call
+it small in rotation if $\|V-I\|\leq1/16$. The vectors $b$ for these
+symmetries are still relatively dense. Cover the orthogonal group
+by finitely many sets of diameter at most $1/16$ in operator norm,
+choosing one symmetry from each occupied set. Composing on the right
+with the inverse of this representative makes the rotation small
+and changes the image of zero by at most a fixed constant.
+
+We give the commutator argument for this last family. Fix $S=(V,b)$
+and $T=(U,c)$ small in rotation. For $K$ large enough,
+$|b|,|c|\leq K/16$. If $\|U-I\|\leq t$ and $|c|\leq Kt$ for
+$t\leq1/16$, replace $T$ by $ST(TS)^{-1}=(C,h)$. Then
+\[
+ \|C-I\|=\|VU-UV\|\leq 2\|V-I\|\|U-I\|\leq t/8,
+ \qquad
+ h=(V-I)c-(U-I)b-(C-I)(Ub+c).
+\]
+In particular $|h|\leq Kt/2$. Iterating sends the symmetries to
+the identity, hence eventually gives the identity by discreteness.
+If $C$ commutes with $V$, the identity $CUV=VU$ gives
+$C^jUV^j=V^jU$ by induction. Then $\|C^j-I\|\leq2\|U-I\|\leq1/8$
+for every positive $j$. This forces $C=I$, since an eigenvalue
+$\lambda\ne1$ on the unit circle has Cesàro means of its powers
+tending to zero. Backward induction along the iteration now shows
+$U$ commutes with $V$.
+
+Every period $p$ is fixed by $V$. In fact $Vp$ is a period by
+conjugation, and the periods $(V-I)^j p$ converge to zero, hence
+vanish eventually. Unitary diagonalization over $\C$ then gives
+$(V-I)p=0$. The same argument fixes $p$ under $U$. As $C=I$,
+the translation $h=(V-I)c-(U-I)b$ is a period. Each summand is
+orthogonal to every period, so $h=0$. For fixed $S$ it follows that
+$|(V-I)c|\leq2|b|$ for a relatively dense set of $c$. Thus the
+linear map $V-I$ is bounded on all of $\R^d$ and vanishes.
+The periods are relatively dense and discrete, so they span the
+space and form a full-rank lattice. A bounded fundamental cell
+contains only finitely many motif points.
+\checkref{\src{OrbGrow.lean}, \src{OrbTypes.lean}, \src{CryOrbit.lean},
+\src{CryContraction.lean}, \src{CryPowers.lean}, \src{CryCommute.lean},
+\src{CryPeriods.lean}, \src{CryDense.lean} and \src{CryLattice.lean}.
+The proof of \src{period_lattice} applies to the selected witness.}

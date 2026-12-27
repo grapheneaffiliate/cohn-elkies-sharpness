@@ -1,0 +1,270 @@
+\section{What equality forces in a packing}\label{sec:rigidity}
+
+\subsection{Periodic and stationary configurations}
+\begin{proof}[Proof of Theorem~\ref{th:rigid}]
+For the forward implications, periodic equality gives equality of the
+optima by the upper bound. A stationary law of extremal intensity also
+implies equality. Indeed, the intensities are expectations of finite
+counts divided by volume. Separation bounds these ratios uniformly for
+radii at least one. The reverse Fatou inequality and the upper bound
+then imply that almost every realization has upper density equal to the
+intensity. Theorem~\ref{th:sharp} gives $d=8$ or $24$. Rescale to
+$r=a_d=u$ and intensity or upper density one.
+
+At these scales the sharp test is strictly negative at any admissible
+difference whose squared length is outside $2\N$, where $0\in\N$.
+In a periodic packing, one such pair would recur at positive frequency.
+Each occurrence contributes a fixed positive amount to the pair deficit
+in the finite Fourier inequality. The deficit per unit volume tends
+to zero along a sequence realizing the upper density, which rules this
+out. For a stationary law, specify a bounded observation window and
+a strict lower bound on the contribution. A positive probability of
+seeing the pair would give a positive expected volume fraction of
+origins seeing it. Each occurrence lies within a bounded distance of a
+contributing pair, so the expected pair deficit per unit volume could
+not vanish. Taking a countable union over integer windows and reciprocal
+integer thresholds rules out such pairs almost surely. The same exclusion
+holds throughout the support because seeing such a pair with strict
+inequalities is an open condition.
+
+Call a separated set \emph{thick} here if its squared distances belong
+to $2\N$ and its upper density is greater than $1/\sqrt2$. For a thick
+set $S$ let $H$ be the integer span of $S-S$. The pair identities for
+squared norms make $H$ even and integral. Positive density gives full
+rank. Integrality then gives discreteness by pairing with a spanning
+basis of vectors of $H$. Since $S$ is contained in a coset, the
+covolume of $H$ is less than $\sqrt2$. Its square is a positive integer
+Gram determinant, hence it is one. If $h\in H$ were missing from $S-S$,
+then $S$ and $S+h$ would be disjoint subsets of the same coset.
+Counting both in balls enlarged by $|h|$ would give upper density
+at most $1/2$ for $S$. Thus $S-S=H$, so every nonzero vector of $H$
+has norm at least $r$.
+
+This proves that the whole coset is separated. To show that no points
+are missing, consider $x,y,z\in S$ with $x-y+z\notin S$. The point
+$x-y+z$ could be added, and distinct missing points can all be added
+simultaneously. In a window of radius $T$ the missing point is within
+$3T$ of the viewing origin. Each distinct missing point can therefore
+account for at most $v_d(3T)$ in volume of viewing origins. Periodic
+recurrence or positive stationary probability of such windows would
+violate the finite packing upper bound after filling the vacancies,
+since the original counts already approach that bound. In the
+stationary case the filling estimate is applied pointwise on the
+full-measure set of thick realizations. This rules out missing triples
+almost surely and, by openness in the space of separated sets, on
+the support. Closure under $x-y+z$ makes a nonempty set the whole
+coset of its difference group.
+
+For support points we still need thickness, since upper density need
+not pass to local limits. Every almost sure coset just obtained has
+at least $v_d(R)$ points in $\BR_{R+4dr}(0)$ for $R>0$, by the
+bounded fundamental-region estimate in \src{RgdLower.lean}.
+Fix a support configuration $Y$. The configurations whose points
+in the closed $(R+4dr)$-ball all have a partner in $Y$ at distance
+less than $r/2$ form a neighborhood of $Y$. Indeed the unmatched
+region is compact and disjoint from the support configuration.
+It can be covered by a continuous compactly supported cutoff equal to
+one there and vanishing on the configuration. Requiring the integral
+of this nonnegative cutoff to be less than one suffices. Take a
+coset from the full-measure family in the neighborhood. Separation makes the matching
+injective, giving at least $v_d(R)$ points in $\BR_{R+4dr+r}(0)$ for
+the support point. This
+supplies the required density. The coset argument now applies there too.
+
+In rank eight the formal construction of a frame and a half-vector
+gives containment of an orthogonal copy of $E_8$. The two covolumes
+are one, so containment is equality. In rank twenty-four the
+rootless even unimodular lattice has exactly $196560$ vectors of
+norm two. The kissing-configuration theorem in the supplied library
+identifies this shell, and its global rigidity theorem identifies the
+lattice~\cite{SPLean}. Restoring the scale gives the claimed models.
+
+Conversely a model is periodic, separated and has upper density
+$(a_d/r)^d=\LP_d(r)$. For the support direction choose the uniform
+translate on a fundamental region of the unit-covolume lattice and
+rescale. Translation invariance of integration modulo the lattice gives
+stationarity. Every neighborhood of the prescribed translate includes
+all sufficiently small shifts of it, hence has positive probability.
+\end{proof}
+\checkref{\src{RgdCharge.lean}, \src{RgdStationary.lean},
+\src{RgdEven.lean}, \src{Sharpness/CEHull.lean},
+\src{RgdMissing.lean}, \src{RgdCoset.lean}, \src{RgdSupport.lean},
+\src{FrmEight.lean}, \src{LeechIdentity.lean} and \src{VolRealize.lean}.}
+
+\subsection{Finite stability and a deterministic limit}
+Say $X$ and $Y$ \emph{match} at $(T,\varepsilon)$ if each point of
+either set of norm less than $T$ has a partner in the other at
+distance strictly less than $\varepsilon$. The partner may be
+outside the window. A centered model is a model with a point at zero.
+
+\begin{theorem}[Local stability]\label{th:stable}
+For all $T,\varepsilon,c>0$ there exist $\delta>0$ and $R_0$ such
+that for every $R\geq R_0$ and every finite $r$-separated
+$s\subset\BR_R(0)$ with
+\[
+ \#s\geq (\LP_d(r)-\delta)v_d(R),
+\]
+fewer than $c\,\#s$ centers $x\in s$ fail to have $s-x$ match a
+centered model at $(T,\varepsilon)$. The orientation may depend on $x$.
+If $S$ is $r$-separated and $\rh(S)=\LP_d(r)$, there are centers
+$x_i\in S$, $|x_i|\to\infty$, and one centered model $Y$ such that
+$S-x_i$ and $Y$ eventually match at every fixed $(T,\varepsilon)$
+with $T,\varepsilon>0$.
+\end{theorem}
+
+\begin{proof}
+First allow all translates in the finite conclusion. Otherwise take
+a sequence of failures with density slack tending to zero. At stage $i$
+choose the failing radius large enough that enlarging it by $i+1$
+changes the density ratio by a vanishing amount. The finite Fourier
+upper bound makes the ratios with these enlarged volumes tend to
+$\LP_d(r)$. Choose the observation origin uniformly in the enlarged
+ball and translate it to zero. The space of separated configurations
+is compact and second countable in the local topology. A weak limit of
+these laws is stationary, since translating by any fixed vector changes
+a vanishing fraction of the observation volume. Continuous compactly
+supported approximations to ball counts recover its intensity
+$\LP_d(r)$. The enlargement ensures that the translate of each fixed
+probe around every point is eventually inside the observation ball.
+
+Use the closed complement of the interior of the set of configurations
+matching some model at $(T+\varepsilon,\varepsilon/2)$. Every model
+is in the interior, so the limit law gives this closed set probability
+zero by Theorem~\ref{th:rigid}. Every failing center at
+$(T,\varepsilon)$ contributes a ball of origins to that closed set.
+A shift by less than $\varepsilon/2$ could otherwise be undone to
+produce a match. Take a common positive radius at most both $r/2$
+and $\varepsilon/2$. The balls are disjoint. A fixed positive fraction
+of failing centers gives a positive lower bound on the probability,
+contradicting the upper limit inequality for closed sets. To center the
+model apply the result with window $T+\varepsilon$ and tolerance
+$\varepsilon/2$. Translate the point paired with the chosen center
+to zero. The larger window and the two half tolerances give the
+required match.
+
+For an infinite extremizer, truncate in successively larger balls
+along radii close to the upper density. Allow an extra window width
+in the truncation. The finite count bounds make the boundary loss
+negligible compared with the number of centers. The finite conclusion
+then supplies matches arbitrarily far out, since a bounded ball has
+only finitely many centers. Let window sizes tend to infinity and
+tolerances to zero. A subsequence of the orthogonal transformations
+converges by compactness of $O(d)$. On any fixed enlarged window the
+corresponding linear maps converge uniformly, giving both match
+directions for one limiting model.
+\end{proof}
+The finite hypotheses occur at arbitrarily large radii for every
+positive slack in dimensions $8$ and $24$. No rate is asserted. One
+cannot strengthen the limit conclusion to a global shape assertion.
+Replacing a bounded portion of a sharp example, with a separating
+buffer, permits a pair of centers off the normalized even grid without
+changing its upper density.
+\checkref{\src{StbLimit.lean}, \src{StbFailure.lean}, \src{StbSharp.lean},
+\src{StbFinite.lean}, \src{StbFixed.lean}, \src{StbWitness.lean},
+\src{Verified.lean} and \src{Audit.cannot_drop_periods} in
+\src{Refutations.lean}.}
+
+\subsection{Finite configurations in the original set}
+Recall $u=\LP_d(1)^{1/d}$. Call the following property of $X$ the
+\emph{sample condition}. For each $0<b<1$, $a>0$ and real $T$
+there are $R>\max(T,0)$ and an integer $n>b\,v_d(R+a)$ such that
+for every $\varepsilon>0$ and every real $D$ there are $x\in X$ and
+$n$ points $p_i\in X\cap\BR_R(x)$ satisfying
+\[
+ |x|>D,\quad |p_i|>D,\qquad
+ |p_i-p_j|\geq u,\quad
+ \operatorname{dist}(|p_i-p_j|^2,2\N)<\varepsilon\quad(i\ne j).
+\]
+In particular the radius and cardinality are fixed before the accuracy
+and distance from the origin are chosen.
+
+\begin{corollary}\label{cor:actual}
+Every $r$-separated set $S$ with $\rh(S)=\LP_d(r)$ satisfies the
+sample condition after the single rescaling $X=(u/r)S$. Existence
+of any $r$-separated $S$ with this rescaled property is equivalent to
+$D_d(r)=\LP_d(r)$.
+\end{corollary}
+\begin{proof}
+At the normalized scale Theorem~\ref{th:stable} gives one limiting
+model of density one with even squared distances. Choose $R>1$ as
+large as needed so that its ball of radius $R-1$ contains
+$n>b\,v_d(R+a)$ centers. This is possible because the ratio of the
+two ball volumes tends to one. For the prescribed $\varepsilon,D$,
+choose a center $x$ of $X$ beyond $D+R$ with a match to this sample
+at tolerance
+\[
+ \eta=\min\{1,u/2,\varepsilon/(8R)\}.
+\]
+The partners are distinct by the separation of the sample. Their
+distances change by less than $2\eta$, and the sum of the old and
+new distances is less than $4R$. This gives the strict square error
+and the original separation of $X$ supplies the lower distance bound.
+
+If the optima agree, a model realizes them, so the preceding argument
+applies. For the reverse implication choose $b=1/\sqrt2$ and
+$a=2u+2du$. Subtracting $x$ gives for arbitrarily large fixed $R$
+and fixed $n>b\,v_d(R+a)$ an approximate patch at every accuracy.
+Compactness of the $n$-fold product of closed balls gives an exact
+patch as the error goes to zero. The lower distance bound prevents
+collisions and $2\N$ is closed. Here is the argument for \src{one_patch}. For $R$ sufficiently large
+write $S_0$ for the exact patch of $n$ points in the closed ball of
+radius $R$. For every $|v|\leq u$ some $x-y$ from the patch satisfies
+$|v-(x-y)|<u$. Otherwise $S_0$ and $S_0+v$ would be disjoint
+with $u$-separated union, giving $2n>\sqrt2\,v_d(R+u)$ in the closed
+ball of radius $R+u$, contrary to the finite upper bound for large
+$R$ at normalized LP value one. Taking $v$ of length $u$ in each
+direction gives a difference of length less than $2u$ and positive
+projection in that direction. Such differences span the space.
+
+Let $H$ be the integer span of the differences. Subtract a fixed
+patch point from all the points. The resulting vectors have even
+squared lengths and integral pairings by polarization, hence generate
+an even integral group. The short spanning vectors include a real
+basis. Pairing against them puts $H$ in a discrete dual lattice, so
+$H$ is a full-rank lattice. It has a fundamental cell contained in
+the closed ball of radius $2du$. Indeed the parallelepiped of the
+short basis covers modulo its sublattice and has that radius bound.
+A nearest-point cell for $H$ therefore has the same bound, with
+ties resolved on null boundaries. The patch lies in one coset, so
+disjoint cells up to null sets give
+\[
+ n\operatorname{covol}(H)\leq v_d(R+u+2du)<\sqrt2\,n .
+\]
+The squared covolume is a positive integer, forcing covolume one.
+For $v\in H$ with $|v|\leq u$ the two copies sit in the same coset.
+If disjoint, their cells give $2n\leq v_d(R+2u+2du)$, impossible.
+Thus every such $v$ is a difference and every nonzero one has norm
+at least $u$. This is the required even unimodular lattice.
+Its upper density one gives equality at $u$, hence at $r$.
+This converse concerns the two optima. It does not assert a density
+for the particular set supplying the patches.
+
+\end{proof}
+\checkref{\src{InsideDefinition.lean}, \src{InsideTransfer.lean},
+\src{InsidePacking.lean}, \src{Sharpness/CEPatch.lean} and
+\src{Sharpness/CEFiniteCriterion.lean}.}
+
+The same equality is equivalent to an energy criterion. For every
+$c>0$ there must exist arbitrarily large $R$ and finite $u$-separated
+$s\subset\BR_R(0)$ with $\#s>(15/16)v_d(R)$ and
+\[
+ \sum_{x,y\in s} e^{-\pi |x-y|^2}\sin^2(\pi |x-y|^2/2)\leq c\,\#s.
+\]
+Lattice samples give zero. Conversely, choose $L$ arbitrarily large
+so $ (1/\sqrt2)v_d(L+2u+2du)<(7/8)v_d(L)$. For any requested
+accuracy $\varepsilon>0$, call a pair bad if its distance is at most
+$2L$ and its squared distance is at least $\varepsilon$ away from
+$2\N$. Its energy has a strictly positive lower bound $\gamma$
+by compactness on the bounded range of squared distances, taking
+any $\gamma>0$ if the range of bad pairs is empty.
+Choose $c<\gamma/16$. Removing one endpoint from each bad pair
+costs at most $\#s/16$ points, leaving more than
+$(15/16)^2v_d(R)$ points. Average the surviving count in $L$-balls
+over centers in $\BR_{R+L}(0)$. Since $(15/16)^2>7/8$, for
+sufficiently large $R$ the average exceeds $(7/8)v_d(L)$.
+One such ball therefore gives, after translation, a patch of
+$\lfloor(7/8)v_d(L)\rfloor+1$ points with the requested accuracy.
+Its cardinality and radius were fixed before $\varepsilon$. Passing
+to the limit as above gives equality. The formal contrapositive uses
+a matching of bad pairs in \src{Sharpness/CEGridEnergy.lean}.
+See \src{equality_iff_energy} in \src{CutoffAndPatches.lean}.

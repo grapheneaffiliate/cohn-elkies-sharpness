@@ -1,0 +1,407 @@
+\section{The rank restriction and the sharp examples}\label{sec:ranks}
+For a positive integer $d$ set
+\[
+ h_d=\lfloor d/24\rfloor+1,\qquad a_d=\sqrt{2h_d}.
+\]
+This extends the notation for $a_8$ and $a_{24}$ in
+Section~\ref{sec:rigidstatement}. There are two logically different
+bounds. A lattice gives a restriction on its minimum. The linear
+program supplies a bound with no lattice hypothesis.
+
+\begin{lemma}[Lattice minimum]\label{lem:min}
+An even lattice of covolume one and positive rank $d$ has $8\mid d$
+and contains a nonzero vector of squared length at most $2h_d$.
+\end{lemma}
+\begin{proof}
+Polarization of even squared lengths gives integral pairings. Hence
+the lattice is contained in its dual, and equality of covolumes
+makes the two lattices equal. For its theta series
+\[
+ \Theta(z)=\sum_{x\in L}\exp(\pi i z |x|^2), \qquad \Im z>0 ,
+\]
+evenness gives invariance under $z\mapsto z+1$. Gaussian Poisson
+summation gives $\Theta(-1/z)=(-iz)^{d/2}\Theta(z)$ with the
+logarithm on the right half-plane. Starting at $i+1$, applying
+$z\mapsto-1/z+1$ twice visits $(i+1)/2$ and then $i$.
+The factors $(1-i)^{d/2}$ and $((1-i)/2)^{d/2}$ multiply to
+$e^{-\pi i d/4}$, since the two arguments are both $-\pi/4$.
+Periodicity and $\Theta(i)>0$ force this phase to be one, so
+$8\mid d$. This is \src{ThetaPhase.eight_dvd_of_poisson}.
+
+Write $d=8m$. The series is a modular form of weight $4m$, with
+constant coefficient one. The coefficient of $q^j$, $q=e^{2\pi iz}$,
+counts vectors of squared norm $2j$. Put
+$s=\lfloor m/3\rfloor+1$, $h=3s-m-1\geq0$, $F=E_4$,
+$V=q/\Delta$ for the modular discriminant $\Delta$ and
+$\mathcal D=q\,d/dq$. Any weight $4m$ level-one form $W$ lies in
+the span of $F^{m-3i}\Delta^i$, $0\leq i<s$. Indeed subtract its
+constant term times $F^m$, then divide the resulting cusp form by
+$\Delta$ and iterate until the residual weight is negative. The
+discriminant identity $\mathcal D\Delta=E_2\Delta$ implies
+$\mathcal DV=(1-E_2)V$. Consider the linear functional
+\[
+ W\longmapsto [q^s]\big((F\mathcal DW-mW\mathcal DF)F^h V^s\big).
+\]
+On basis element $i$, setting $j=s-i>0$ reduces this to
+$i[q^j](F^{3j-1}V^j(FE_2-3\mathcal DF))$. This vanishes since
+\[
+ j F^{3j-1}V^j(FE_2-3\mathcal DF)
+      =(j-\mathcal D)(F^{3j}V^j).
+\]
+But if $W=1+O(q^{s+1})$ the functional equals
+$-m[q^s]((\mathcal DF)F^hV^s)<0$. Indeed $F$ has positive
+coefficients $240\sum_{a\mid n}a^3$ at every $n>0$ and constant
+one. Also $V$ has constant one and nonnegative coefficients by
+its differential equation, since $1-E_2$ has zero constant and
+positive coefficients $24\sum_{a\mid n}a$ for $n>0$.
+Thus no such gap exists. Applying this to $\Theta$ with $s=h_d$
+proves the claimed minimum bound. The argument is
+\src{Minimum.no_modular_gap} with \src{Sharpness/MinResidue.lean}
+and \src{Sharpness/MinWeight.lean}.
+
+\end{proof}
+\checkref{\src{Sharpness/ThetaPhase.lean}, \src{Sharpness/MinTheta.lean},
+\src{Sharpness/MinExpansion.lean}, \src{Sharpness/MinModular.lean} and
+\src{Sharpness/MinBound.lean}.}
+
+\begin{theorem}[Independent bound]\label{th:cutoff}
+For $8\mid d$, $d>0$, $r>0$ one has
+\[
+ \LP_d(r)\geq\left(\frac{2h_d}{r^2}\right)^{d/2}.
+\]
+Equality holds if and only if $d=8$ or $d=24$.
+\end{theorem}
+By scaling, the required comparison is between $\LP_d(a_d)$ and
+one. The next three arguments cover every nonexceptional positive
+multiple of eight. Their strict inequalities are uniform over all
+tests at the indicated dimension.
+
+\paragraph{Dimension 16.}
+Label the sixteen coordinates by the sixteen four-bit words.
+Take the binary vectors having even weight and zero sum of the labels
+of their occupied positions, with sums in $\mathbb F_2^4$.
+The five parity checks leave at least $2^{11}$ vectors.
+A word of weight two would repeat a label, so every nonzero word has
+weight at least four. Translation by a codeword shows that the
+sum of a binary character over the code is zero when its restriction
+is nontrivial and the size of the code otherwise. The resulting
+finite certificate from Section~\ref{sec:geometry} uses $(m,q)=(2,4)$,
+integer representatives $0,1$ in every coordinate and unit weights.
+It gives $\LP_{16}(2)\geq2^{11}/2^{16}=2^{-5}$. Rescaling,
+\[
+ \LP_{16}(\sqrt2)\ \geq\ (2/\sqrt2)^{16} 2^{-5}=8>1 .
+\]
+This argument avoids any assumption about the existence of a
+smooth extremizer in dimension 16.
+\checkref{\src{Li.Binary.lp_bound} and \src{Li.sixteen_lower} in
+\src{Sharpness/LiSixteen.lean}, with \src{Li.finite_lower}.}
+
+\paragraph{Dimensions 32, 48 and 72.}
+Two-sided summation certificates give a lower bound by a ratio
+$b'/b$ with $b'>b>0$. Each includes a polynomial profile, a finite
+initial coefficient check and estimates for the infinite remainder.
+In particular, checking the initial signs alone would be insufficient.
+The table records the strict differences of the two weights in
+the Lean certificates, divided by the indicated integer $t$.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$d$ & $t$ & $(b'-b)/t$\\
+\midrule
+32 & $256$ & 1\\
+48 & $65536$ & 1\\
+72 & $16777216$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+In dimension 32 one has
+\[
+ b=68295061205356303104,\qquad b'=68295061205356303360.
+\]
+Converting them to ordinary double precision before comparison
+would erase the strict difference.
+\checkref{\src{Sharpness/AsymRows.lean}, \src{Sharpness/ThetaUVLaw.lean},
+\src{Sharpness/ThetaFinite.lean} and \src{Theta32.lean},
+\src{Theta48.lean}, \src{Theta72.lean} in the same directory.}
+
+Here is the structure of these three certificates. Write $d=8n$,
+$h=2n$ and $m=h_d$. Let $U,V$ be the even and odd parts of
+$\sum_{x\in\Z^4}z^{|x|^2}$. For a coefficient row $w$ write
+$W(X,Y)=\sum_{i=0}^h w_iX^{h-i}Y^i$. The series
+\[
+   W(U-V,2V)=\sum_j a_j z^j,\qquad
+   W(2V,U-V)=\sum_j a'_j z^j
+\]
+give a summation identity
+$\sum_j a_j f(\sqrt j\,e)=\sum_j a'_j\ft f(\sqrt j\,e)$
+for radial Schwartz $f$ and a unit vector $e$. In a block of four
+integer coordinates the sign $(-1)^{\sum x_i}$ gives $U-V$.
+Its dual half-integer translate has series $2V$ by the shell
+bijection in \src{Sharpness/ThetaFour.lean}. The unsigned series
+$U+V$ is self-reciprocal. Applying Poisson summation to choices of
+signed and unsigned blocks and subtracting gives the exchange of
+$U-V$ and $2V$ separately in each block. Polynomial growth of
+lattice counts and Schwartz decay justify the sums.
+
+Both rows are certified to be nonnegative with zero coefficients
+for $0<j<2m$. Their constants are $b$ and $b'$. Therefore at
+separation $a_d=\sqrt{2m}$ the physical sum is at most $bf(0)$
+and the Fourier sum at least $b'\ft f(0)$, proving the claimed
+ratio. We describe the checks that make the infinitely many signs
+follow from finite data.
+
+The symmetric baseline row gives a series vanishing in odd degrees.
+Its coefficient at $2j$ is $P_j$, with $P_0=1$ and $P_j=0$ for
+$0<j<m$. The exchange identity and the even support give a level-one
+form of weight $2h$ with these $q$-coefficients. Subtract the
+normalized Eisenstein series. For $j\geq1$ the cusp remainder has
+coefficients $g_j=P_j-\lambda\sum_{a\mid j}a^{2h-1}$, where
+$\lambda=-4h/B_{2h}>0$ and $B_{2h}$ is a Bernoulli number.
+Writing $S=\sum_{j=1}^h |g_j|/j^h$, the certificates check
+$4S<\lambda(h+1)^{h-1}$ using integer upper bounds.
+
+To see why this suffices, let $M$ be the supremum of the modulus of
+the cusp remainder times $(\Im\tau)^h$. It is finite by modular
+invariance and decay at the cusp. Fourier extraction at height
+$h/(2\pi j)$ gives $|g_j|\leq M(2\pi e j/h)^h$.
+In the fundamental region $y=2\pi\Im\tau\geq3$. For $j>h$
+the contribution to the weighted absolute sum is at most
+$M(xe^{1-x})^h$, $x=jy/h$. For $x\geq3$ one has
+$xe^{1-x}\leq e^{-x/4}$ since $3x/4-1-\log x$ is positive at
+three and increasing thereafter. Thus the contribution is at
+most $M2^{-j}$. The first $h$ contributions sum to at most
+$S(h/(2\pi e))^h$ by maximizing each in $y$. Hence
+$M\leq S(h/(2\pi e))^h+M/2$, giving $|g_j|\leq2Sj^h$.
+For $j>h$ we obtain $P_j\geq(\lambda/2)j^{2h-1}$. The prefix is
+checked directly to obtain $P_j\geq c j^{2h-1}$ for all $j\geq m$
+with a specified $0<c\leq\lambda/2$.
+
+Finally in the basis $U^{h-i}V^i$ subtract $b$ times this baseline
+from the first row and $b'$ times it from the second. Each correction
+vanishes at indices $i<2m$ and is nonnegative at odd $i$. For even
+$i$ the coefficient is bounded below by
+$-H\binom n{i/2}3^{i/2}$ with a separately checked $H\geq0$ for
+each row. These are the weights of $-H(U^2+3V^2)^n$.
+The positive series $(U^2+3V^2)^n$ has coefficient at $2j$
+at most $960^n j^{2h-1}$ for $j\geq1$. Indeed $U^2+3V^2$ is
+$E_4$ in the variable $z^2$. Every coefficient through index $j$
+of $E_4$ is at most $480j^3$, since
+$\sum_{a\mid i} a^3\leq i^3\sum_{a\geq1}a^{-3}<2i^3$
+for $i>0$ by integral comparison. In the $n$-fold convolution
+there are at most $(j+1)^{n-1}\leq(2j)^{n-1}$ choices for the
+first $n-1$ indices. The last index is fixed by their sum.
+Multiplication gives the bound in \src{evaluate_upper}.
+Since each basis series starts in degree at least $i$ and has parity $i$, the
+strict tests $H\cdot960^n<bc$ and $H'\cdot960^n<b'c$ suffice.
+\checkref{In \src{Sharpness/}, see \src{ThetaCountsLaw.lean},
+\src{ThetaParity.lean}, \src{ThetaUVLaw.lean}, \src{CuspFull.lean},
+\src{CuspTailExp.lean}, \src{CuspTailFinite.lean}, \src{CuspPrefix.lean}
+and \src{AsymRows.lean}.}
+
+\paragraph{The other ranks.}
+For a radius $R$ the half-mass condition says that every nonzero real
+radial Schwartz function $g$ with $\ft g=-g$ and $g(0)=0$ satisfies
+\[
+ \int_{\BR_R(0)} |g|<\tfrac12\int_{\R^d}|g|.
+\]
+It implies $\LP_d(r)\geq(R/r)^d$. To see this, take a feasible
+$f$ and set $c=(\ft f(0)/f(0))^{1/d}$ and $F(x)=f(cx)$.
+Then $\ft F(0)=F(0)$ and $g=\ft F-F$ has eigenvalue $-1$,
+vanishes at the origin and has integral zero. If $g=0$, the opposite
+signs make $F$ vanish outside a ball. Its Fourier transform then has
+the same compact support bound. The compact-support obstruction in
+\src{HalfMass.compact_obstruction} forces $F=0$, contradicting
+$F(0)>0$. For $g\ne0$, all negative values lie in
+$\BR_{r/c}(0)$. The negative part has exactly half the total absolute
+mass. Thus $R<r/c$ by the half-mass condition, and the ratio exceeds
+$(R/r)^d$. Taking the infimum retains the weak inequality. The
+strict gap above one below comes from $R>a_d$, independently of $f$.
+
+For multiples of eight from $40$ through $992$ other than $48,72$,
+the reflected Mellin estimates establish the condition at
+$R^2=2h_d(10001/10000)$. The dimension parameter is $d=8n$ with
+$5\leq n\leq124$, $n\notin\{6,9\}$. The finite data in the
+\src{Mirror} files verify bounds in the estimates, followed by
+Mellin inversion. For every even $d\geq1000$ a uniform strip
+estimate gives the condition at $R^2=9d/100$. In that range
+$200h_d<9d$, since $200(d/24+1)<9d$ for $d>300$.
+In either range $(R/a_d)^d>1$.
+\checkref{\src{Sharpness/HalfMass.lean}, \src{MirrorTheorem.lean},
+\src{LargeProof.lean}, \src{ProofBoundary.lean} and
+\src{GridDimensions.lean} in \src{Sharpness/}.}
+
+\subsection{The reflected Mellin estimates}
+Here are the strip argument and its numerical margins. Write $d=2k$,
+$G(r)=g(re)$ for a unit vector $e$, and
+\[
+ N=\int_0^\infty r^{2k-1}|G(r)|\,dr,\qquad
+ M(s)=\int_0^\infty r^{s-1}G(r)\,dr .
+\]
+Then $N>0$ for nonzero $g$. The common surface-area factor cancels in
+the half-mass comparison. Since $G(r)=O(r)$ at zero and $G$ decays
+rapidly at infinity, $M$ is analytic on $\Re s>-1$ by differentiation
+under the integral and bounded on $0\leq\Re s\leq2k$.
+
+The radial integral
+$\Phi(t)=\int_0^\infty r^{2k-1}G(r)e^{-\pi t r^2}\,dr$ satisfies
+$\Phi(t)=-t^{-k}\Phi(1/t)$ by Fourier transformation of the Gaussian
+and $\ft g=-g$. For $0<\Re s<k$, integrating against $t^{s-1}$
+gives $\pi^{-s}\Gamma(s) M(2k-2s)$ by Fubini, since the integral
+with absolute values is bounded by the corresponding expression
+with $\Re s$ and $|G|$. Replacing $t$ by $1/t$ in the reflected
+integral and setting $s=k(1-z)$ yields
+\[
+ \Gamma(k(1-z))M(2kz)
+   =-\pi^{k-2kz}\Gamma(kz)M(2k(1-z)).
+\]
+In particular $M(k)=0$. Define
+\[
+ Z(z)=R^{2k(1-z)}M(2kz)/N,\quad
+ P(z)=\prod_{j=0}^{k-1}(z+j/k),\quad B=\pi R^2/k.
+\]
+Then $|Z|\leq1$ on $\Re z=1$ and $|Z(z)P(z)|\leq B^k$ on
+$\Re z=0$. For the latter multiply the reflection identity by
+$k^kP(z)$ and replace $\Gamma(kz)k^kP(z)$ by $\Gamma(kz+k)$
+before taking the boundary limit. The two gamma factors have
+conjugate arguments there and equal nonzero modulus. This also
+covers $z=0$.
+
+For any integrable upper bound $W(s)$ on $|Z(1/2+is)|$, Mellin
+inversion at the arguments $k+2kis$ of $M$ gives
+\[
+ \int_0^R r^{2k-1}|G(r)|\,dr
+ \leq\frac{kN}{\pi R^k}\int_0^R r^{k-1}\,dr\int_\R W(s)\,ds
+ =\frac N\pi\int_\R W(s)\,ds .
+\]
+The imposed integrability gives absolute convergence of inversion.
+It remains to make the last integral of $W$ strictly smaller than
+$\pi/2$.
+\checkref{\src{Sharpness/LargeProfile.lean}, \src{Sharpness/LargePhi.lean},
+\src{Sharpness/LargeGamma.lean}, \src{Sharpness/LargeLower.lean} and
+\src{Sharpness/MirrorBoundary.lean}.}
+
+\paragraph{The finite range.}
+Take $k=4n$, $5\leq n\leq124$, $n\notin\{6,9\}$ and
+$R^2=2h_d(10001/10000)$. To retain the central zero, write
+$v=z-1/2$ and use the analytic function
+\[
+ T(z)=\frac{5(1-v^2)}{8(1-v^2/5)}\,\frac{Z(z)}{v}
+\]
+with its removable value at the center. It is bounded on the closed
+strip, since $\Re(1-v^2/5)\geq19/20$ and the quotient is regular
+at zero. On both edges $|T|\leq|Z|$. Indeed for $t=(\Im z)^2$
+the difference $|v(1-v^2/5)|^2-|5(1-v^2)/8|^2$ equals
+\[
+   151/25600+(99/3200)t+(63/1600)t^2+t^3/25 .
+\]
+On the center line $|Z(1/2+is)|\leq(8/5)|s|\,|T(1/2+is)|$.
+
+Put $H(z)=P(z)P(2+z)$ and
+$L_s(z)=(197/4-(z-1/2-is)^2)/49$. Apply the three-lines theorem to
+\[
+  \frac{T(z)H(z)}{H(2-z)L_s(z)^{10}} .
+\]
+The denominator has no zero on the strip, $\Re L_s\geq1$, and the
+ratio of the two $H$ factors has modulus at most one by comparison
+of each linear factor. The right-edge bound is one.
+At $z=iy$ the two factors $P(2+iy)$ and $P(2-iy)$ cancel in modulus.
+As $k\geq20$, the remaining denominator satisfies
+$|P(4-iy)|\geq P(4)(1+y^2/25)^{10}$. Also
+\[
+  (1+y^2/25)|L_s(iy)|
+   \geq 1+y^2/25+(s-y)^2/49\geq1+s^2/74
+\]
+by the weighted square inequality. Thus the square of the central
+modulus of the displayed quotient at $z=1/2+is$ is at most
+$B^k/(P(4)(1+s^2/74)^{10})$.
+
+Use $A=41/50$ for $n=5$, $A=3$ for $7\leq n<12$ in this range,
+and $A=11/2$ for $n\geq12$. The finite arithmetic checks are
+\begin{align*}
+ (1+At)^{10}\prod_{x\in I_k}(1+t/(x+1)^2)
+      &\leq (1+t/74)^{10}\prod_{x\in I_k}(1+t/x^2) \quad(t\geq0),\\
+ B^k H(3/2)^2 &<P(4)\big((373/100) A H(1/2)\big)^2,
+\end{align*}
+where $I_k$ consists of $1/2+j/k$ and $5/2+j/k$ for $0\leq j<k$.
+For the first inequality coefficient comparison after clearing
+denominators suffices at $k=20,28,48$ with their respective $A$.
+For fixed $t\geq0$, $(1+t/x^2)/(1+t/(x+1)^2)$ is at least one and
+decreases weakly in $x>0$, since $1/(x(x^2+t))$ decreases.
+Increasing $k$ decreases the old arguments and adds two factors,
+so all larger $k$ inherit the inequality for the chosen $A$.
+The second comparison uses $\pi<3927/1250$ and finite products of
+rationals. Both comparisons are checked in Lean.
+
+At $t=s^2$ the products in the first comparison are exactly the
+squared moduli of $H(2-z)$ and $H(z)$ divided by $H(3/2)^2$ and
+$H(1/2)^2$, respectively. Substituting them in the three-lines
+estimate, using $L_s(1/2+is)=197/196$ and
+$(8/5)(197/196)^{10}(373/100)<157/25$, gives
+\[
+ W(s)=\frac{157}{25}\,\frac{A|s|}{(1+As^2)^5},
+ \qquad \int_\R W(s)\,ds=\frac{157}{100}<\frac\pi2 .
+\]
+\checkref{In \src{Sharpness/}, see \src{MirrorZero.lean}, \src{MirrorStrip.lean},
+\src{MirrorRows.lean}, \src{MirrorShape.lean}, \src{MirrorScale.lean},
+\src{MirrorBound.lean} and \src{MirrorInversion.lean}.}
+
+\paragraph{The infinite range.}
+Let $k\geq500$ and $R^2=9d/100$, so $B=9\pi/50$. Apply three lines
+to $Z(z)P(z)/(P(2-z)(1+(z-is)/3)^4)$. Again the right-edge bound
+is one. At $z=iy$, $|P(2-iy)|\geq P(2)(1+y^2/9)^2$ because
+$k\geq4$, and
+$(1+y^2/9)(1+(y-s)^2/9)\geq1+s^2/18$. At $z=1/2+is$ we have
+$|P(2-z)/P(z)|\leq P(3/2)/P(1/2)$ term by term. It follows that
+\[
+ |Z(1/2+is)|\leq
+  \frac{(7/6)^4}{1+s^2/18}
+     \left(\frac{B^k}{P(2)}
+       \left(\frac{P(3/2)}{P(1/2)}\right)^2\right)^{1/2}.
+\]
+To bound the logarithm of the expression in parentheses, put
+$J(a)=\int_0^1\log(a+x)\,dx$. The left and right sums give
+$0\leq kJ(a)-\log P(a)\leq\log((a+1)/a)$ for $a>0$.
+Hence the logarithm is at most
+\[
+ k\left(\log B+2J(3/2)-2J(1/2)-J(2)\right)+\log(27/2).
+\]
+Using $B<99/175$ and integrating gives a coefficient of $k$ at most
+$1+\log Q$, with
+\[
+ Q=\frac{99}{175}\frac{(5/2)^5(1/2)\,4}{(3/2)^6\,27}.
+\]
+We have $1+\log Q\leq eQ-1<-11/500$ and $\log(27/2)<3$,
+using $271/100<e<271829/100000$. The total is at most $-8$,
+so the square root is at most $1/32$, since $e^8>1024$.
+As $(7/6)^4<2$ we can use
+$W(s)=1/(16(1+s^2/18))$, of integral $\pi\sqrt{18}/16<\pi/2$.
+This proves the half-mass condition throughout the infinite range.
+\checkref{\src{Sharpness/LargeProduct.lean}, \src{Sharpness/LargeStrip.lean},
+\src{Sharpness/LargeInversion.lean} and \src{Sharpness/LargeProof.lean}.}
+
+\subsection{Why the two dimensions survive}\label{sec:examples}
+At $d=8$ and $24$ the lattices and Fourier upper tests exist at
+the same normalized separation. The sources construct $E_8$ and
+the Leech lattice with covolume one and minimum $a_d$. At each
+rank the auxiliary function comes from the formalized construction
+of the corresponding sharp test~\cite{V,CKMRV,SPLean}. The adapter
+checks the actual signs, transform and normalization in the same
+Lean environment as the comparison theorem. Hence
+\[
+ 1\leq D_d(a_d)\leq\LP_d(a_d)\leq1 .
+\]
+This proves the two equalities required to finish
+Theorem~\ref{th:cutoff}. Dilation converts its right side at scale
+$r$ to $(a_d/r)^d$.
+\checkref{\src{ImportedTests.lean}, \src{Proposed.lean},
+\src{Combined.lean} and \src{independent_bound} in
+\src{CutoffAndPatches.lean}.}
+
+Finally the even lattice obtained in the first arithmetic case
+has separation $u$. By Lemma~\ref{lem:min}, $8\mid d$ and $u\leq a_d$.
+For any other multiple of eight Theorem~\ref{th:cutoff} would give
+$\LP_d(u)>(a_d/u)^d\geq1$, whereas $\LP_d(u)=1$. This closes the
+arithmetic case. In the code the strict estimates are proved first.
+The proof of necessity uses them through
+\src{even_certificate_dimensions}, independently of the later
+packaging as Theorem~\ref{th:cutoff}.

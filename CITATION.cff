@@ -1,0 +1,45 @@
+{
+  "cff-version": "1.2.0",
+  "message": "Please cite the preprint and include the version of the formal proof you used.",
+  "type": "software",
+  "title": "Sharpness of the Cohn–Elkies bound in dimensions at least three",
+  "authors": [
+    {
+      "family-names": "McGirl",
+      "given-names": "Timothy"
+    }
+  ],
+  "version": "1.0.0",
+  "date-released": "2026-12-27",
+  "repository-code": "https://github.com/grapheneaffiliate/8-and-24",
+  "url": "https://github.com/grapheneaffiliate/8-and-24/releases/tag/v1.0.0",
+  "license-url": "https://github.com/grapheneaffiliate/8-and-24/blob/v1.0.0/LICENSE",
+  "abstract": "For each integer dimension d ≥ 3 and separation r > 0, the supremum of upper number densities of r-separated sets equals the infimum of the two-point Cohn–Elkies Fourier bounds if and only if d is 8 or 24. The same value on the Fourier side is a minimum over continuous integrable tests without a radiality requirement.",
+  "keywords": [
+    "sphere packing",
+    "Cohn–Elkies bound",
+    "linear programming",
+    "Fourier analysis",
+    "E8 lattice",
+    "Leech lattice",
+    "Lean 4",
+    "formal proof"
+  ],
+  "preferred-citation": {
+    "type": "unpublished",
+    "title": "Sharpness of the Cohn–Elkies bound in dimensions at least three",
+    "authors": [
+      {
+        "family-names": "McGirl",
+        "given-names": "Timothy"
+      }
+    ],
+    "version": "1.0.0",
+    "date-released": "2026-12-27",
+    "year": 2026,
+    "url": "https://github.com/grapheneaffiliate/8-and-24/releases/tag/v1.0.0",
+    "notes": "8and24 project. AI-assisted preprint and formal proof in Lean 4.",
+    "doi": "10.5281/zenodo.25682963"
+  },
+  "doi": "10.5281/zenodo.25682963"
+}

@@ -1,0 +1,45 @@
+Sharpness of the Cohn–Elkies bound in dimensions at least three
+Timothy McGirl, 8and24 project, version 1.0.0
+
+Formalization used for the sharp examples and rigidity
+
+The 810 files under Lean/SpherePacking/ originate in the Sphere Packing
+Lean project, initiated by Maryna Viazovska and Sidharth Hariharan at
+EPFL and developed further by Math, Inc. with its Gauss system and
+the other contributors named in the source. The upstream snapshot is
+
+https://github.com/math-inc/Sphere-Packing-Lean/tree/1e98fb493088948ca7bbf47d7faed49cc5b39fc4
+
+The code is used under the Apache License, Version 2.0. The complete
+license is in Lean/LICENSE-SpherePacking. Source notices are preserved.
+Files altered for the port identify the modification. The port updates
+Lean and Mathlib compatibility, including proof syntax, elaboration
+and module names. The ordered module inventory is in audit/port.txt.
+
+Low-dimensional data
+
+Rupert Li, Dual Linear Programming Bounds for Sphere Packing via
+Discrete Reductions, arXiv 2206.09876v3. The two orbit-mass tables
+in checks/tables/ are unchanged copies of the corresponding files in
+the ancillary directory of the source distribution. The numerical
+witnesses are re-encoded and checked in Lean.
+
+https://arxiv.org/abs/2206.09876v3
+https://arxiv.org/src/2206.09876v3
+https://creativecommons.org/licenses/by/4.0/
+
+The three-point integer witnesses were derived using the solver data of
+Henry Cohn, David de Laat and Andrew Salmon for Three-point bounds for
+sphere packing. This distribution includes the new exact factors.
+The original solver archive and solver software are not bundled.
+
+https://arxiv.org/abs/2206.15373v1
+https://hdl.handle.net/1721.1/143590
+
+Additional methods and assistance
+
+The bibliography in paper/references.tex and the provenance section
+in paper/replay.tex identify further sources. Dot, Duet and Codex were
+used for AI-assisted research, formalization, checking and writing.
+External dependencies are retrieved by the verifier under their own
+licenses. No endorsement by any contributor or cited author is implied.

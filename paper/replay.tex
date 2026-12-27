@@ -1,0 +1,102 @@
+\section{Verification and provenance}\label{sec:replay}
+
+\subsection{Checking the claims}
+In the source archive, run the following command in the top directory.
+The prerequisites and exact pins are listed in \src{README.md} and
+\src{lake-manifest.json}.
+\begin{center}
+\texttt{python3 -IBS scripts/verify\_release.py}
+\end{center}
+The command checks the source hashes, copies the tree to a fresh
+directory, isolates the home directory, retrieves pinned public
+dependencies and uses the corresponding Mathlib build cache.
+No project proof objects are distributed. The verifier runs
+\texttt{lake build} and checks the set of output modules. It then
+runs the kernel replay tool \texttt{leanchecker} over the project
+modules, including the imported sphere-packing sources. A successful
+run must account for all $1639$ modules. The $2493$ explicit
+\texttt{\#print axioms} sites in the project outside the port may
+report only \src{propext}, \src{Classical.choice} and \src{Quot.sound}.
+The tests reject a missing report and a report with an extra assumption.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{.36\linewidth}X@{}}
+\toprule
+\textbf{Entry file in \src{Lean/}} & \textbf{What to inspect}\\
+\midrule
+\src{SharpPair.lean} & \src{theorem_8_and_24} and the individual pair
+criterion.\\
+\src{EightAndTwentyFour.lean} & The comparison in terms of separated
+sets and the Schwartz infimum.\\
+\src{FullClassification.lean} & Rigidity, its converses and model witnesses.\\
+\src{CutoffAndPatches.lean} & The cutoff, even lattices, approximate
+patches and the energy criterion.\\
+\src{Verified.lean} & Density conventions, translated limits and the
+uniform finite statement.\\
+\src{InsidePacking.lean} & Samples in the original packing after one dilation.\\
+\src{BroadClassification.lean} & Attainment in the continuous class and
+the sharp-test criterion.\\
+\src{TestClasses.lean} & A common radial Schwartz minimizer at each sharp
+dimension and scale.\\
+\src{Refutations.lean} & Overstrong or altered assertions and their
+formal negations.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The file \src{AllProofs.lean} brings every project module into one
+environment. A second inspection in \src{ProofTrail.lean} starts from
+the theorem and axiom declarations of these modules and recursively
+traverses the constants in their types and bodies. Twelve selected
+endpoints also receive individual dependency checks. The comparison in \src{scripts/trail.py}
+checks required dependencies and the resulting axiom set. This
+guards against a change that silently disconnects a claim from
+a required argument. It does not determine whether a formal
+definition captures its intended mathematical meaning. For that
+comparison start with the quantifiers in Section~\ref{sec:statements}
+and the definitions linked from \src{THEOREMS.md}.
+
+The verifier also tests deliberately altered statements for the
+expected Lean diagnostics. Separately it checks exact arithmetic
+certificates and nine probes adapted from the blind source review.
+It runs negative controls for each check and rebuilds this document
+twice. It requires identical PDF bytes between the
+two builds on that installation. The Python calculations are
+supplementary. No return value from Python or a numerical solver
+is a hypothesis of the Lean classification.
+
+\subsection{Sources and credit}
+The two-point comparison and the sharp constructions are due to
+Cohn and Elkies, Viazovska, and Cohn, Kumar, Miller, Radchenko and
+Viazovska~\cite{CE,V,CKMRV}. The $810$ source modules under
+\src{Lean/SpherePacking/} come from the formalization in~\cite{SPLean}.
+The distribution preserves the upstream license and records the
+two module groups in \src{audit/port.txt}. Dependencies are pinned to
+Lean 4.37.1 and Mathlib revision
+\src{58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf}.
+
+The low-dimensional comparisons use orbit masses from the
+\href{https://arxiv.org/src/2206.09876v3}{source tables of Li}~\cite{Li}.
+The integer factors for the three-point comparison were constructed
+using the \href{https://hdl.handle.net/1721.1/143590}{solver data}
+of Cohn, de Laat and Salmon~\cite{CdLS}. The search for factors can
+use rounded values. Every inequality required of the resulting
+integer witnesses is checked anew. The solver and its stopping rule
+are outside the proof. The two original mass tables are included as
+plain text for the supplementary checks.
+
+For context on Fourier uniqueness see~\cite{KNS,RR}. The strip
+argument draws on the method of~\cite[Chapter~1]{Ten}. Related work
+on modular and asymptotic bounds includes~\cite{CT,Zhou,Zub}.
+These references describe the mathematical context. Their theorems
+are not introduced as additional Lean axioms.
+
+\paragraph{AI assistance.}
+The 8and24 project used AI assistance in research, formalization,
+testing and writing. Dot contributed to the stationary and modular
+reductions, finite Fourier analysis and arithmetic checks. Duet
+contributed to Mellin analysis, the trigonometric test, the cyclic
+gap proof and literature comparisons. Codex developed the paired-gap
+and window arguments, integrated the formal proofs, and prepared the
+extensions, verification tools and manuscript. These internal checks
+are distinct from independent mathematical peer review.

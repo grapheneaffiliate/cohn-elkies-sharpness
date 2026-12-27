@@ -1,0 +1,142 @@
+\section{The continuous program attains the same bound}\label{sec:classes}
+
+This argument works for every positive dimension and every $r>0$.
+We prove $f(0)\geq\LP_d(r)\ft f(0)$ for each $f\in\mathcal C_r$.
+The order of the approximation steps matters because the starting
+transform has no assumed integrability.
+
+\paragraph{Compact radial tests.}
+Suppose first that $f$ is radial with compact support.
+For $t>0$ take a smooth nonnegative radial positive definite kernel
+$k_t$ supported in the closed $t$-ball with integral one. Such
+kernels are obtained by autocorrelation of a nonzero nonnegative
+radial bump on the half-sized ball followed by normalization.
+The convolution $k_t*f$ is smooth and compactly supported, with
+real nonnegative Fourier transform. Its integral equals $\ft f(0)$.
+If $|x|\geq r+t$, then $|x-y|\geq r$ on the support of $k_t$,
+so the convolution is nonpositive there. For every $a>f(0)$
+continuity gives $(k_t*f)(0)\leq a$ for all sufficiently small $t$.
+Consequently
+\[
+ \left(\frac{r}{r+t}\right)^d \LP_d(r)\ft f(0)
+   =\LP_d(r+t)\ft f(0)\leq a .
+\]
+Taking $t$ down to zero and then $a$ down to $f(0)$ proves the
+claim for such tests.
+\checkref{\src{LpoSmooth.lean}, \src{LpoSmoothed.lean} and
+\src{LpoLimit.lean}.}
+
+\paragraph{Removing radiality in the compact case.}
+Average $f(U^{-1}x)$ over $O(d)$ with normalized Haar measure.
+In the formalization the compact group is the group of unitary
+operators on the real Euclidean space. Reflection in the
+orthogonal complement of $x-y$ sends $x$ to $y$ when $|x|=|y|$.
+Invariance therefore makes the average radial. The origin value
+is unchanged. The joint integrand in the Fourier transform is
+supported on a compact ball times the compact group, and is
+continuous there. Interchanging integrals and using the isometry
+change of variables identifies the transform with the same average
+of $\ft f$. Thus both signs and the Fourier value at zero are
+preserved.
+\checkref{\src{LpoHaar.lean}, \src{LpoAction.lean},
+\src{LpoAverage.lean}, \src{LpoTame.lean} and \src{LpoCompact.lean}.}
+
+\paragraph{Removing the support assumption.}
+Given $\eta>0$, dilate a smooth compactly supported, radial,
+nonnegative positive definite function $v$ normalized by $v(0)=1$
+so that $1-\eta\leq v(x)$ for $|x|<r$. The Fourier representation
+gives $v\leq1$. For $f\in\mathcal C_r$ the identity
+\[
+ \ft{fv}(w)=\int_{\R^d}\ft f(w+z)\ft v(z)\,dz
+\]
+uses the evenness of $v$. It follows by Fourier pairing of
+$x\mapsto e^{-2\pi i x\cdot w} f(x)$ with $\ft v$. The former
+function is integrable and the latter is Schwartz. In particular
+the right side is real and nonnegative. Pointwise, where $f\leq0$
+multiplication by $v$ can only increase $f$. Where $f>0$ we have
+$|x|<r$ and the loss is at most $\eta |f(x)|$. It follows that
+\[
+ \ft f(0)-\eta\|f\|_1 \ \leq\ \ft{fv}(0).
+\]
+For all sufficiently small $\eta>0$ the left side is positive,
+so $fv$ is an admissible compact test. The preceding two steps
+give $\LP_d(r)(\ft f(0)-\eta\|f\|_1)\leq f(0)$. Sending $\eta$ to
+zero proves the claim. This estimate avoids a strictness inference
+from pointwise limits alone.
+\checkref{\src{LpoCutoff.lean}, \src{LpoPhase.lean}, \src{LpoFlip.lean},
+\src{LpoMultiply.lean} and \src{Test.bound} in \src{LpoOptimal.lean}.}
+
+\paragraph{Attainment and the role of the representative.}
+The normalized optimizer at $u$ in \src{Sharpness/CEOptimal.lean}
+has $f(0)=\ft f(0)=1$ and meets the signs at $u$. Composing with
+$x\mapsto(u/r)x$ gives a continuous test at $r$ with ratio
+$(u/r)^d=\LP_d(r)$. This proves the asserted minimum.
+
+Continuity cannot simply be deleted from the pointwise definition.
+Given any real $q$, keep such a test unchanged off zero and replace
+the value at zero by $q\ft f(0)$. The integral and transform remain
+unchanged since a point is null. The exterior sign is unchanged
+since $r>0$. The ratio is now $q$. This counterexample concerns
+arbitrary representatives and leaves room for other regularity
+hypotheses.
+\checkref{\src{LpoAttain.lean}, \src{LpoOptimal.lean},
+\src{LpoPoint.lean} and \src{BroadClassification.lean}.}
+
+\subsection{An individual packing and test}
+\begin{corollary}\label{cor:pair}
+For $d\geq3$ and $r>0$ there exist an $r$-separated set $S$ and
+$f\in\mathcal C_r$ such that
+\[
+ \rh(S)=f(0)/\ft f(0)
+\]
+if and only if $d=8$ or $24$. In each of those dimensions one and the
+same $f$ works for a periodic model and for a nonperiodic nonmodel.
+\end{corollary}
+\begin{proof}
+For every such pair one has
+\[
+ \rh(S)\leq D_d(r)\leq\LP_d(r)\leq f(0)/\ft f(0).
+\]
+Equality of the endpoints gives equality throughout. Theorem~\ref{th:sharp}
+then forces the dimension and Corollary~\ref{cor:actual} applies to this
+very $S$. Conversely, in either sharp dimension take the minimizer
+constructed above and a scaled model at minimum distance $r$. Take as
+the second packing the bounded modification described after
+Theorem~\ref{th:stable}. Its upper density is unchanged and it fails
+the model condition, so by Theorem~\ref{th:rigid} it cannot be periodic.
+Both upper densities are the minimizing ratio.
+\end{proof}
+\checkref{\src{SharpPair.lean}, in particular \src{sharp_pair_iff},
+\src{two_packing_witnesses} and \src{theorem_8_and_24}.}
+
+\subsection{One Schwartz function for all intermediate classes}
+\begin{corollary}\label{cor:intermediate}
+Let $d\geq3$ and $r>0$. For any family $\mathcal A$ of functions with
+$\mathcal S_r\subseteq\mathcal A\subseteq\mathcal C_r$, the infimum
+of the ratios for $\mathcal A$ is $\LP_d(r)$. The criterion in
+Corollary~\ref{cor:pair} holds with $\mathcal A$ in place of
+$\mathcal C_r$. In each sharp dimension a single $f\in\mathcal S_r$
+attains this infimum simultaneously for every such $\mathcal A$ and
+matches the density of every maximizing packing.
+\end{corollary}
+\begin{proof}
+The family contains a test since $\mathcal S_r$ does. Each ratio in
+$\mathcal A$ is bounded below by the minimum over $\mathcal C_r$,
+which is $\LP_d(r)$. Its infimum is at most the infimum over
+$\mathcal S_r$, also $\LP_d(r)$. This proves the first claim.
+Any match implies a match in the larger class and forces a sharp
+dimension by Corollary~\ref{cor:pair}.
+
+When $d=8$ or $24$, let $f_0$ be the radial Schwartz test of
+Section~\ref{sec:examples} at $a_d$ with ratio one.
+The function $f(x)=f_0((a_d/r)x)$ belongs to $\mathcal S_r$.
+Its Fourier transform at zero is multiplied by $(r/a_d)^d$,
+so its ratio is $(a_d/r)^d=\LP_d(r)$. Thus $f$ is the required
+witness for every family and every maximizing packing. In particular
+the model packing provides a match. The ratios are $16$ at $(d,r)=(8,1)$
+and $1$ at $(24,2)$.
+\end{proof}
+\checkref{\src{TestClasses.lean}. The declarations are
+\src{Intermediate.value}, \src{schwartz_minimum},
+\src{common_witness}, \src{concrete_schwartz} and
+\src{Intermediate.classification}.}

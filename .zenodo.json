@@ -1,0 +1,33 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Sharpness of the Cohn–Elkies bound in dimensions at least three",
+  "creators": [
+    {
+      "name": "McGirl, Timothy"
+    }
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-27",
+  "access_right": "open",
+  "license": "other-closed",
+  "description": "<p>For each integer dimension d ≥ 3 and separation r &gt; 0, the supremum of upper number densities of r-separated sets equals the infimum of the two-point Cohn–Elkies Fourier bounds if and only if d is 8 or 24. The same value on the Fourier side is a minimum over continuous integrable tests without a radiality requirement.</p><p>The proof starts with arbitrary separated sets. It obtains a periodic configuration from equality, excludes competing dimensions by Fourier analysis and arithmetic, and verifies the two sharp cases using the E8 and Leech lattices. The development also treats periodic and stationary rigidity, finite stability and examples of nonperiodic maximizers.</p><p>The archive contains the complete Lean 4 proof, a manuscript that explains the reductions and a reproducible verification command. Checks include kernel replay, axiom and dependency inspection, exact arithmetic and deliberate changes that the verifiers must reject. This is an AI-assisted preprint. No claim of external peer review or historical priority is made.</p>",
+  "keywords": [
+    "sphere packing",
+    "Cohn–Elkies bound",
+    "linear programming",
+    "Fourier analysis",
+    "E8 lattice",
+    "Leech lattice",
+    "Lean 4",
+    "formal proof"
+  ],
+  "notes": "All rights reserved in original material to the extent protected by law. The adapted Sphere-Packing-Lean sources retain Apache 2.0 and Rupert Li’s tables retain CC BY 4.0. See LICENSE and NOTICE in the source archive.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/grapheneaffiliate/8-and-24/releases/tag/v1.0.0",
+      "relation": "isIdenticalTo"
+    }
+  ],
+  "doi": "10.5281/zenodo.25682963"
+}

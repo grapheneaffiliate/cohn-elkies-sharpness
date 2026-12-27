@@ -1,0 +1,756 @@
+\section{The two meshes and the Fourier obstruction}\label{sec:analysis}
+
+\subsection{Arithmetic of the motif}
+Place one center of the selected periodic set $X$ at the origin.
+Write the period lattice as $P\Z^d$, with $P$ nonsingular, and the
+motif points as $Pz_i$ with $z_1=0$. At point $i$ contact balance gives
+\[
+  \sum_{(j,m)\text{ adjacent to }i}(z_j-z_i+m)=0,\qquad m\in\Z^d.
+\]
+This is a graph Laplacian system with integral right side on the
+finite motif, counting multiplicities and pairing each oriented edge
+with its reverse. The contact paths proved above give connectedness.
+After fixing $z_1$ the system has trivial homogeneous kernel, since
+its quadratic form up to sign is a sum of squared differences on
+edges. Thus all $z_i$ are rational, including the singleton case.
+In particular a common positive multiple of the group generated
+by $X$ consists of periods.
+
+Let $G=P^{\mathsf T}P/u^2$. The contact equations
+$v^{\mathsf T}Gv=1$ with $v=z_j-z_i+m$ have rational coefficients.
+A symmetric solution $H$ of the homogeneous system would have
+$P^{-\mathsf T}HP^{-1}$ vanishing as a quadratic form on every
+contact, hence zero by the detection estimate. A nonsingular
+subsystem therefore gives rational $G$. Clearing both sets of
+denominators shows that all inner products on the generated group
+are integral multiples of $u^2/N_0$ for some positive integer $N_0$.
+The group is a lattice between the period lattice and a fixed
+fractional multiple of it. The formal proof uses additive
+functionals annihilating the periods or $u^2$ to obtain the two
+rational spans, then applies \src{clear_periods} and \src{clear_gram}.
+
+The construction passes to an ambient lattice $L$ with $X\subset L$.
+It supplies $a,b>0$ for which $Q_a(x)=a|x|^2/2$ is integral on $L$,
+$Q_b(y)$ is integral on the dual $L^*$ and $ab=N$ is a positive
+integer. Choose $n$ divisible by the required indices, so that
+$nL$ is a lattice of periods and $X=s+nL$ with $s$ a finite set
+of distinct coset representatives. The two sets of vectors used below are
+\[
+ X-X,\qquad
+ Y=\left\{y\in L^*:\sum_{p\in s}\exp(-2\pi i\,p\cdot y/n)\ne0\right\}.
+\]
+At nonzero $x\in X-X$ one has $f(x)=0$. At nonzero $y\in Y$ one
+has $\ft f(y/n)=0$. The second implication uses periodic summation
+in \eqref{eq:spec}. If $\ft f(y/n)>0$, a smooth probe near $y/n$
+can be supported where $\ft f>0$ and away from all other points of
+the discrete frequency lattice. The weighted sum for that probe
+has a nonzero coefficient at $y/n$ and vanishing right hand side,
+which is impossible. Frequencies where the motif sum is zero must be
+omitted from this argument.
+\checkref{\src{CryDenom.lean}, \src{CryGrid.lean}, \src{CryRegular.lean},
+\src{PerData.lean}, \src{PerAmbient.lean}, \src{PerLive.lean} and
+\src{pair_zeros} in \src{CirPaired.lean}.}
+
+\subsection{Two finite Fourier slices}
+Here is how the two integer step sizes arise. Write
+$B_a(x,y)=a\langle x,y\rangle$ for the polar form of $Q_a$.
+The lattice $L$ can be taken maximal among groups containing the
+generated lattice on which $Q_a$ is integral. Indeed all such groups
+lie inside the dual of the generated lattice scaled by $1/a$, so
+there are only finitely many possibilities. The form $B_a$ is then
+integral on $L$. Clearing denominators of its inverse Gram matrix
+gives $b>0$ with $Q_b$ integral on $L^*$ and $ab=N\in\N$.
+Choose $n$ divisible by $N$, the period index and the factorial of
+a cutoff depending only on $d$ obtained below.
+
+There is $e\in L$ such that $Q_a(e)\equiv0\bmod n^6$ and
+$B_a(e,v)\equiv1\bmod n^6$ for some $v\in L$. For the prime step,
+any quadratic form on three variables over $\mathbb F_p$ has a
+nontrivial zero. Indeed the number of zeros modulo $p$ equals the
+sum of $1-Q^{p-1}$ over all triples, modulo $p$. Each monomial has
+some exponent below $p-1$, whose power sum vanishes modulo $p$
+(including exponent zero). The zero triple cannot be the only zero.
+In dimension at least five, first find a nontrivial zero on three
+basis vectors and keep a coordinate where it is nonzero. Find another
+on three of the other coordinates and keep one of its nonzero
+coordinates. Find a third avoiding both kept coordinates.
+If every zero were singular, the three lifts $x_i$ would satisfy
+$B_a(x_i,L)\subset p\Z$. On their combinations
+$Q_a(\sum_i t_i x_i)/p$ is an integral quadratic polynomial. Applying
+the same ternary argument modulo $p$ gives $x\notin pL$ with
+$p^2\mid Q_a(x)$ and $B_a(x,L)\subset p\Z$. Adjoining $x/p$
+contradicts maximality. The nonsingular zero lifts one power at a time
+by adding a multiple of $p^j$ times a direction with unit pairing
+modulo $p$, using the linear term modulo $p^{j+1}$. Combine by the
+Chinese remainder theorem and normalize the pairing to one.
+This argument includes $p=2$. Put $w=ae\in L^*$. Then
+$Q_b(w)=NQ_a(e)$ and $bw=Ne$. Both $w$ on $L$ and $e$ on $L^*$
+have pairing one modulo $n^6$, using $v$ and $av$, respectively.
+
+Let $D$ be the largest additive order of $\langle w,x\rangle$
+modulo $n$ for $x\in X-X$, and $E$ that of $\langle e,y\rangle$
+for $y\in Y$. Both divide $n$. Choose $x=p-p'$ and $y$ attaining
+these respective orders. On $\Z/n\Z$ consider the two functions
+\[
+  j\mapsto 1_X(p+je),\qquad
+  j\mapsto \left|\sum_{z\in s}
+       \exp(-2\pi i\langle z,y+jw\rangle/n)\right|^2 .
+\]
+Each is nonnegative and nonzero at zero. Their supports give
+$x+je\in X-X$ and $y+jw\in Y$. Finite Fourier inversion on $L/nL$
+expands the indicator using only characters from $Y$, so the first
+slice has frequencies of order at most $E$. Expanding the squared
+modulus uses differences of motif points, giving order at most $D$
+for the second slice.
+
+\paragraph{The cyclic estimate.}
+For a nonzero nonnegative weight on $\Z/n\Z$ with Fourier orders
+at most $M\mid n$, its successive support gaps are at most $M$.
+A gap of length $M$ forces constant positive weight on a single
+coset of $M\Z/n\Z$ and zero elsewhere. This holds after any unit
+change of index since orders are preserved. To prove it, put
+$s_0=n/M$. For $s_0=1$ a gap of length $n$ means a singleton.
+Otherwise all frequencies $1,\ldots,s_0-1$ and their negatives
+vanish, since the order of frequency $j$ is at least $n/j$ for
+positive $j$. Suppose there is a gap of length at least $M$.
+Center the angle coordinate on the first $M$ steps of this gap,
+write $\phi=\pi/s_0$ and take
+\[
+   P(t)=\sum_{j=1}^{s_0-1}\sin(j\phi)\cos(jt),\qquad
+   2(\cos t-\cos\phi)P(t)=\sin\phi\,(1+\cos(s_0t)).
+\]
+The identity follows by the sine addition formula, canceling the
+interior coefficients. At $\pm\phi$ the terms pair to zero under
+$j\mapsto s_0-j$. On the occupied arc $|t|\geq\phi$ with
+$|t|\leq\pi$, $P$ is nonpositive and can vanish only at odd
+multiples of $\phi$. Its weighted sum is zero by the missing
+frequencies. All mass therefore lies on the regular $s_0$-gon of
+these points. The same vanishing frequencies give equal masses by
+Fourier inversion on that polygon.
+
+\paragraph{Lifting a slice.}
+Treat the two supports in the order just given. The starting point,
+direction, normal, scalar, order and gap bound are respectively
+\[
+\begin{array}{c|ccccc}
+  & \text{direction} & \text{normal} & G & \text{order }J & \text{gap }M\\
+  x & e & w & 1 & D & E\\
+  y & w & e & N & E & D .
+\end{array}
+\]
+For either row write $z,l,h$ for starting point, direction and
+normal, $\Lambda$ for its lattice, and $Q,B_Q$ for the corresponding
+quadratic and polar forms. Then $B_Q(l,z)=G\langle h,z\rangle$.
+Write $\langle h,z\rangle\equiv(n/J)\lambda\bmod n$ with
+$\lambda$ coprime to $n$. This is possible by lifting a unit modulo
+$J$ to one modulo $n$, avoiding the extra prime factors by the
+Chinese remainder theorem. Add an element of $n\Lambda$ to $z$ to
+obtain $z'$ satisfying the same congruence modulo $n^6$, using the
+unit pairing of $h$. This preserves support. Reindex the slice by
+$\lambda^{-1}$ modulo $n$. For each occupied index $j$ choose
+$i$ with $\lambda i\equiv j\bmod n^6$. The point $z'+il$ is
+in the support and with $T_0=G(n/J)$ satisfies
+\[
+ Q(z'+il)\equiv Q(z')+T_0j,\qquad
+ B_Q(l,z'+il)\equiv T_0\lambda\pmod {n^6}.
+\]
+Here $Q(l)\equiv0$ and $B_Q(l,l)=2Q(l)$. Since $T_0\mid n^2$,
+the gcd of the displayed derivative with $n^6$ divides $n^2$.
+The step bounds before converting to squared lengths are therefore
+\[
+    M_1=TE,\qquad T=n/D,\qquad M_2=UD,\qquad U=Nn/E.
+\]
+These conclusions so far are about residues. We next prove why the
+occupied residue classes supply actual vectors.
+\checkref{\src{PerMax.lean}, \src{PerSmooth.lean}, \src{PerNull.lean},
+\src{PerDirection.lean}, \src{PerSlice.lean}, \src{Sharpness/Cyclic/Joined.lean},
+\src{PerLocal.lean} and \src{PerBalance.lean}.}
+
+\subsection{Turning admissible residues into shells}
+The needed circle-method estimate has a uniform feature. Its cutoff
+for small denominators is chosen before $\Lambda,n$ and the motif.
+For fixed data after that choice, the threshold for the size of the
+represented number may depend on all the data.
+
+\paragraph{Preparing the translate.}
+Write $Q=Q_{a_0}$ and let $z_0=z'+il$ be one of the local points.
+Let $g$ be the positive generator of
+$n^3\Z+B_Q(z_0,\Lambda)$. Then $g\mid n^2$ by the derivative
+condition. Put $V=n^3/g$, $\alpha=a_0 V$, $x_0=z_0/n^3$,
+$K=NV$. We have $n\mid V$ and
+\[
+ Q(z_0+n^3y)=n^3g Q_\alpha(x_0+y),\qquad y\in\Lambda .
+\]
+For $P(y)=Q_\alpha(x_0+y)$, $P(y)-P(0)$ is integral. Indeed
+$Q_\alpha(\Lambda)\subset n\Z$ and the linear term is
+$B_Q(z_0,y)/g$, integral and equal to one modulo $n$ for a suitable
+$y$. Also $K\Lambda^*\subset\alpha\Lambda$ by integrality of the
+opposite polar form, and every prime of $K$ divides $n$.
+The support is stable under $n\Lambda$, so every point so produced
+remains in the required support.
+
+\paragraph{The large-shell estimate.}
+Set $\nu=d/2>2$, $\mathrm e(t)=\exp(2\pi i t)$,
+$Z(u)=1-2\pi i u$, $k(u)=Z(u)^{-\nu}$ with the principal branch,
+and $c_\alpha=(2\pi/\alpha)^\nu$. For $R\geq4$ write
+\[
+  H_R(t)=\operatorname{covol}(\Lambda)
+      \sum_{y\in\Lambda} \exp(-P(y)/R^2)\,\mathrm e(tP(y)).
+\]
+All these series converge absolutely by Gaussian decay. At
+$t=h/q+\beta$ with $(h,q)=1$, separate classes modulo $q\Lambda$
+and use Gaussian Poisson summation. The contribution from mode
+$\xi\in\Lambda^*$ has modulus
+\[
+ c_\alpha(R/q)^d |k(R^2\beta)|\, |S_q(h,\xi)|
+    \exp\!\left(-\frac{2\pi^2|\xi|^2}{\alpha J^2}\right),
+ \quad J=\frac qR |Z(R^2\beta)|,
+\]
+where
+\[
+ S_q(h,\xi)=\sum_{y\bmod q\Lambda}
+   \mathrm e\big((h(P(y)-P(0))+\langle\xi,y\rangle)/q\big).
+\]
+Indeed the Gaussian transform contributes the exponential with
+complex denominator $q^2Z(R^2\beta)/R^2$, whose reciprocal has real
+part $1/J^2$. Translating the cosets supplies the character and
+a common phase. For $h=0,q=1$ the zero mode is exactly
+$c_\alpha R^d k(R^2t)$.
+
+Expand $|S_q|^2$ by differences $v$ of residues. The sum over a
+base residue vanishes unless $B_\alpha(v,\Lambda)\subset q\Z$,
+by character orthogonality and coprimality. Thus
+$\alpha v\in q\Lambda^*$, so $Kv\in q\Lambda$. At most $K^d$
+differences survive, each contributing at most $q^d$. If $(K,q)=1$
+only zero survives. For the zero mode there is more cancellation.
+If a prime $p$ divides both $n$ and $q$, shift the summation by
+$(q/p)y_1$ with $B_\alpha(x_0,y_1)\equiv1\bmod n$. The linear
+change in phase contributes $h/p$ modulo one. The mixed and quadratic
+terms are integral in the phase since $Q_\alpha$ and its polar form
+on $\Lambda$ take values divisible by $p$. The sum is unchanged but
+multiplied by $\mathrm e(h/p)\ne1$. Consequently
+\[
+ |S_q(h,0)|\leq q^\nu,\qquad S_q(h,0)=0
+      \quad\text{if }q>1\text{ and }q\mid n .
+\]
+The bound covers $(q,K)>1$ because all primes of $K$ divide $n$.
+
+For $|t|\leq1/R$ use the central fraction $0/1$. Elsewhere in
+$[-1/2,1/2]$ choose a reduced fraction with
+$2\leq q\leq R$, $|h|\leq q$ and $|qt-h|\leq1/R$.
+To see existence, among the $\lfloor R\rfloor+1$ fractional parts
+of $jt$ for $0\leq j\leq\lfloor R\rfloor$, two have circular distance
+at most $1/(\lfloor R\rfloor+1)$. Take their difference and reduce.
+Denominator one would imply $|t|\leq1/R$. In both regions $J$ is
+bounded by $1+2\pi$. The total nonzero-mode error is $O(R^\nu)$,
+uniformly in $t$, since
+\[
+ \sup_{0<J\leq1+2\pi}
+    J^{-\nu}\sum_{\xi\in\Lambda^*,\,\xi\ne0}
+          \exp(-2\pi^2|\xi|^2/(\alpha J^2))<\infty.
+\]
+Split each exponential in half, use the shortest nonzero dual length
+to absorb $J^{-\nu}$ in one half, and sum the other at the largest
+$J$. The constant here can depend on the fixed data.
+
+Let $m$ be a cutoff and require $m!\mid n$. With $u=R^2t$, the
+zero modes off the central region are bounded in modulus by
+$c_\alpha R^d$ times
+\[
+   \sum_{m<q\leq R} q^{-\nu}
+       \sum_{|h|\leq q}|k(u-R^2h/q)|.
+\]
+Its integral in $u$ after removal of the factor $c_\alpha R^d$ is
+at most $3\|k\|_1\sum_{q>m} q^{1-\nu}$. Extending the central
+term to all $u$ costs only the tail of $|k|$ beyond $R$ in these
+same units. For some $t_0>0$,
+\[
+ I=\operatorname{Re}\int_\R k(u)\,\mathrm e(-ut_0)\,du>0.
+\]
+Indeed $k$ is the transform with positive sign of the distribution of
+$|x|^2$ under $\pi^{-\nu}e^{-|x|^2}dx$. Pair its inverse with a
+nonnegative smooth bump supported near one and positive at one.
+Fourier inversion and Fubini give the integral of that bump against
+the distribution, which is positive.
+
+Choose $m$ so the displayed series bound is less than $I/4$.
+The integrated nonzero modes, divided by $c_\alpha R^d$, cost
+$O(R^{2-\nu})$ on $|u|\leq R^2/2$. Hence for all sufficiently large
+$R$ the real part of the integral there of
+$H_R(u/R^2)\mathrm e(-ut_0)$ exceeds $I c_\alpha R^d/2$.
+For $r=R^2t_0$ with $r-P(0)\in\Z$, orthogonality evaluates that
+integral exactly as
+\[
+ R^2\operatorname{covol}(\Lambda)e^{-t_0}
+   \#\{y\in\Lambda:P(y)=r\}.
+\]
+The number of representations is bounded below by a positive
+constant times $r^{d/2-1}$. Since $n^3 g\mid n^6$, rescaling proves
+occurrence for every sufficiently large integer congruent to
+$Q(z_0)$ modulo $n^6$. There are only finitely many residue classes,
+so one threshold suffices for all occupied indices of a slice.
+\checkref{\src{CirPrepare.lean}, \src{CirPoisson.lean},
+\src{CirSharp.lean}, \src{CirCenter.lean}, \src{CirRemainder.lean},
+\src{CirCover.lean}, \src{CirArcsInt.lean}, \src{CirPositive.lean},
+\src{CirDominance.lean}, \src{CirExtract.lean} and \src{CirCutoff.lean}.}
+
+\subsection{The product of the two maximum gaps}
+Each slice now yields a periodic set of integers whose sufficiently
+large terms occur. Its gap bound is $T_0 M$. If all cyclic gaps are
+strictly smaller than $M$, there is a uniform shortening. Otherwise
+the cyclic estimate and the occupied origin give a full progression
+of step $T_0 M$ and phase $Q(z')$. If any nonzero support point $z$
+has value outside this phase, repeat the representation argument with
+$n'=n\,2Q(z)$ and local point $z$, using $B_Q(z,z)=2Q(z)$.
+The support is still invariant under $n'\Lambda$ and the derivative
+gcd divides $(n')^2$. We obtain a second progression through $Q(z)$
+of step $(n')^6$, a multiple of $T_0 M$. It splits a gap at bounded
+intervals. If there is no such point, the common phase is zero
+modulo $T_0 M$. Indeed the support contains $n\Lambda$, hence a
+nonzero multiple of $n T_0 M$ times a lattice vector. We obtain
+divisibility on the entire support, including zero.
+
+In both cases the two bounds satisfy
+\[
+ M_1M_2=(n/D)E\cdot(Nn/E)D=Nn^2.
+\]
+In terms of the squared radii of $x$ and $y/n$ this gives
+\begin{equation}\label{eq:prod}
+  A=\frac{2M_1}{a},\qquad B=\frac{2M_2}{b n^2},
+  \qquad AB=\frac{4Nn^2}{ab n^2}=4.
+\end{equation}
+\checkref{\src{CirAlternative.lean}, \src{CirInsert.lean} and
+\src{CirSupply.lean}, especially \src{scene_exists}.}
+
+A mesh of gap $A$ is a strictly increasing unbounded sequence of
+positive numbers with each successive difference at most $A$.
+For a zero predicate $Z$, the statement $\operatorname{Pattern}(Z,A,D)$
+includes both such a mesh in $Z$ and a decomposition into blocks.
+There is a second mesh of block boundaries in $Z$, with some finite
+gap bound $H$. Between any consecutive boundaries there is a chain
+of points in $Z$ from the left endpoint to the right endpoint.
+The first step is at most $D$, all other steps are at most $A$,
+and $0<D\leq A$. This formulation keeps track of a shortening that
+recurs with bounded spacing.
+
+For each support the arithmetic alternative supplies this pattern
+and either a shortening or divisibility of every represented value
+by its respective $M_i$. There are two cases.
+\begin{enumerate}
+\item If both divisibilities hold, put $\Gamma=\operatorname{span}_{\Z}X$.
+Polarizing squared lengths of $x,x',x-x'$ for $x,x'\in X$ gives
+$\langle\Gamma,\Gamma\rangle\subset (A/2)\Z$. Every
+$p\in\Gamma^*$ is active because all motif phases there are one,
+and for any active frequency $w$ the frequency $w-p$ is also active.
+Polarizing on $w,p,w-p$ gives
+$\langle w,p\rangle\in(B/2)\Z$. In particular
+$p=2x/A\in\Gamma^*$ for $x\in\Gamma$, so
+$\langle w,x\rangle\in(AB/4)\Z=\Z$.
+Fourier inversion on $\Gamma/nL$ now makes the indicator of $X$
+constant, as only the trivial character is active. It is one at zero,
+hence $X=\Gamma$. Testing \eqref{eq:spec} near frequency zero gives
+$\operatorname{covol}(\Gamma)=1$. Its Gram determinant is one,
+and division of the Gram matrix by $A/2$ gives an integral matrix
+of positive determinant. Therefore $A\leq2$. On $\Gamma^*$ the
+same determinant argument gives $B\leq2$, since every dual point
+is active and the dual covolume is one. By \eqref{eq:prod},
+$A=B=2$. Thus $\Gamma$ is even unimodular with minimum at least $u$.
+Section~\ref{sec:ranks} proves the classification in this case.
+
+\item Otherwise the predicates of vanishing on a sphere of squared
+radius $t$ for $f$ and $\ft f$ satisfy, respectively,
+$\operatorname{Pattern}(Z_f,A,D_1)$ and
+$\operatorname{Pattern}(Z_{\ft f},B,D_2)$, with
+$D_1<A$ or $D_2<B$. Their bounds still satisfy~\eqref{eq:prod}.
+This is the alternative called \src{ShortPair}.
+\end{enumerate}
+\checkref{\src{PerExact.lean} proves \src{ExactSteps.whole},
+\src{ExactSteps.scale} and \src{ExactSteps.certificate}.
+See also \src{PerScale.lean}, \src{CirRuns.lean} and
+\src{paired_result} in \src{CirPaired.lean}.}
+
+\subsection{A dilation estimate before Gaussian decay}
+Consider the second case. Put $g=\ft f$. Both functions are real,
+radial, continuous, integrable and one at zero, with $\ft g=f$ by
+inversion. Let $J=nL$ be the period lattice and $m=\#s$.
+Testing \eqref{eq:spec} close to zero gives
+$m/\operatorname{covol}(J)=1$. For a normalized approximating
+Schwartz test $h$, Poisson summation and summing over the motif
+give, for $t>0$,
+\begin{align*}
+ &\frac1m\sum_{p,q\in s}\sum_{v\in J} h(t(v+p-q))\\
+ &\qquad=t^{-d}\sum_{\xi\in J^*}
+ \left|\frac1m\sum_{p\in s}e^{-2\pi i\langle p,\xi\rangle}\right|^2
+ \ft h(\xi/t).
+\end{align*}
+Choose a finite subset $C\subset J$ containing zero and all $v$
+for which some $|v+p-q|<2u$. For $1/2\leq t\leq3/2$ everything
+outside $C$ on the left is nonpositive. Keep an arbitrary finite
+subset $S\subset J\setminus C$ of these terms with $p=q$ and on
+the right keep zero and a finite $T\subset L^*\setminus\{0\}$.
+The squared motif factor there equals one. Discarding the other
+terms in the favorable direction and passing to $f,g$ in the
+remaining finite sums gives
+\[
+ \sum_{v\in S}|f(tv)|+t^{-d}\sum_{\xi\in T}|g(\xi/t)|
+ \leq P(t):=\frac1m\sum_{p,q\in s}\sum_{v\in C}f(t(v+p-q))-t^{-d}.
+\]
+At $t=1$ all nonzero differences vanish and the diagonal gives
+$P(1)=0$. The equation for the spherical mean shows that
+$s^2W''(s)=-(d-1)sW'(s)-s^2W(s)$ is bounded. Hence $F$ is twice
+continuously differentiable on positive radii by the same domination
+argument. The zero-vector terms are constant, so $P$ is $C^2$,
+nonnegative and minimized at one. In particular
+$P(t)\leq C_1(t-1)^2$ on this compact interval.
+
+For either $h=f$ or $g$, write $H(r)=|h(re)|$ for a unit vector $e$.
+There is a progression of squared radii $\rho_i^2=\rho_0^2+iA_0$
+such that $\rho_i$ occurs with multiplicity at least
+$c_0\rho_i^{d-2}$ on the corresponding lattice $J$ or $L^*$.
+Indeed the large-shell argument applies on these supports, starting
+at any nonzero vector and increasing the modulus as in the second
+progression construction. Discard an initial segment to avoid $C$
+and ensure $\rho_0^2\geq4A_0$. Taking finite unions of shells in
+the preceding estimate, with $t=\lambda$ for $f$ and
+$t=1/\lambda$ for $g$, yields
+\[
+  \sum_i\rho_i^{d-2}H(\lambda\rho_i)
+      \leq C_2(\lambda-1)^2,\qquad 1\leq\lambda\leq3/2 .
+\]
+For $\rho_i\leq r\leq\rho_{i+1}$, $\lambda=r/\rho_i$ has
+$(\lambda-1)\rho_i^2\leq A_0$. A single term therefore gives
+$r^{d+2}H(r)\leq C_3$. To get the third moment, set
+$r=(1+v^2)\rho_i$ on this interval. Then
+$0\leq v\leq1/2$, $v\rho_i\leq\sqrt{A_0}$, and
+\[
+ r^{d+2}H(r)\,dr
+ \leq 2^{d+3}A_0^{5/2}v^{-4}\rho_i^{d-2}
+             H((1+v^2)\rho_i)\,dv \quad(v>0).
+\]
+Sum before integrating. The shell estimate cancels $v^{-4}$
+by the factor $((1+v^2)-1)^2$. This proves
+$\int |x|^3|h(x)|\,dx<\infty$ in polar coordinates.
+Finally $r^{10}H(r)^2\leq C_3 r^3 H(r)$ for large $r$ since
+$d+2\geq7$. We have proved the squared tenth moment on each side
+without assuming a Gaussian bound.
+\checkref{\src{DilCrop.lean}, \src{DilLimit.lean}, \src{DilCost.lean},
+\src{DilUpper.lean}, \src{DilBudgets.lean}, \src{DilPoint.lean},
+\src{DilFifth.lean}, \src{DilThird.lean}, \src{DilTenth.lean} and
+\src{DilEndpoint.lean}, in particular \src{Scene.sides} and
+\src{analytic_alternative}.}
+
+\subsection{A strict interval estimate from recurrent shortening}
+
+The interval result used here has a positive remainder. For a
+predicate $Z$ on squared radii, the formal statement \src{Rate} at
+$s>0$ supplies $0<\sigma<2$, $k,\eta>0$ and $0<J\leq L$ with
+\[
+  (2\pi)^2 s L\leq k\sigma^2 J.
+\]
+If $F$ is continuous on the line, $F(-L)\geq0$ and
+$F(y)-F(x)\geq y-x$ for $-L\leq x\leq y\leq L$, and a real $C^3$
+function $w$ satisfies $w(t)=w'(t)=0$ at every $t$ in that interval
+with $Z(F(t))$, then
+\[
+ k\int_{-J}^{J} |w''|^2 +\eta\int_{-J}^{J}|w|^2
+      \ \leq\ \int_{-L}^{L}|w'''|^2 .
+\]
+To prove the estimate, start on an interval of length $\ell\leq A$
+with both $w$ and $w'$ zero at the two ends. The derivative $w'$ has
+matching endpoint values and mean zero. Fourier series on the circle
+of length $\ell$ give
+$(2\pi/\ell)^2\int |w'|^2\leq\int|w''|^2$.
+For $k_0=(2\pi/A)^2$ and $p=w'''+k_0w'$, integration by parts gives
+\[
+ \int|p|^2
+   =\int |w'''|^2-2k_0\int |w''|^2+k_0^2\int |w'|^2
+   \leq \Delta,\qquad
+ \Delta=\int|w'''|^2-k_0\int|w''|^2 .
+\]
+These inequalities sum over a block of clamped intervals of total
+length at most $H$. The bound $\int |w|^2\leq H^2\int |w'|^2$
+by Cauchy--Schwarz and the left endpoint gives the result on a block
+for any $0<k<k_0$, leaving a positive multiple of $\int|w|^2$.
+
+If the first interval of a block has length $\ell\leq D<A$, the
+same argument with $(2\pi/\ell)^2$ bounds its $\int|w''|^2$ by
+$\ell^2\Delta_{\rm block}/(4\pi^2-k_0D^2)$, where
+$\Delta_{\rm block}$ is the sum of the nonnegative defects.
+Thus at some point there the state $S=|w''|^2+k_0|w'|^2$ is at
+most $2D\Delta_{\rm block}/(4\pi^2-k_0D^2)$ by averaging.
+As $S'=2w''p$, the absolute derivative of $\sqrt{S+\tau}$
+is at most $|p|$ for $\tau>0$. Integrate across the block, let
+$\tau$ decrease to zero and use
+$\int |p|\leq\sqrt{H\Delta_{\rm block}}$. We obtain
+$\int_{\rm block}|w''|^2\leq C\Delta_{\rm block}$ with the same
+finite $C>0$ for every block. Hence the block estimate now holds
+for every $0<k<k_0+1/C$, again with positive remainder.
+
+The inverse of $F$ on its image is increasing and $1$-Lipschitz,
+so pulling back whole blocks preserves their length bounds and
+clamped endpoints. If the initial block boundary in squared radius
+is $\rho_0$, it suffices to take $L-J\geq\max(\rho_0,H)$.
+Indeed by time $-J$ one has crossed the first available boundary,
+and there is another boundary at or after $J$ by time $L$.
+Summing whole blocks between these boundaries proves the stated
+inequality. We can let $J/L$ approach one and $\sigma$ approach
+two from below. The admissible $s$ thus include $(0,4/A^2)$, and
+a strictly larger interval if $D<A$. On the other side the corresponding
+endpoint is at least $4/B^2$. Their product exceeds one by the
+shortening and $AB=4$. Choose $s$ strictly below the first endpoint
+and strictly above the reciprocal of the second. This gives both
+rates $s,1/s$ with positive remainders.
+\checkref{\src{BlkWirtinger.lean}, \src{BlkJet.lean}, \src{BlkEntry.lean},
+\src{BlkSpread.lean}, \src{BlkPiece.lean}, \src{BlkGain.lean},
+\src{BlkPull.lean}, \src{BlkPlanks.lean}, \src{BlkBudget.lean}
+and \src{BlkPair.lean}.}
+
+\subsection{Obtaining positive Gaussian rates}
+
+For the Gaussian window put
+\[
+ V_h(y,\xi)=\mathcal F^{-1}\!\left[h(x)e^{-\pi|x-y|^2}\right](\xi),
+ \qquad m_h(y,\xi)=|V_h(y,\xi)|^2 .
+\]
+Here $m_f(y,\xi)=m_g(\xi,y)$ follows by inserting $g=\ft f$
+in $V_g(\xi,y)$ and transforming the Gaussian. The result is
+$e^{2\pi i\langle y,\xi\rangle}\overline{V_f(y,\xi)}$ since $f$
+is real. Fubini applies by integrability of $f$ and the Gaussian.
+Write $U=|y|^2$, $W=|\xi|^2$ and $Z=\langle\xi,y\rangle^4$.
+We claim there are $c,b,C>0$ such that for all sufficiently large
+$|y|$,
+\begin{equation}\label{eq:row}
+  \int_{\R^d} \big((sU-W)Z+cU^5\big)m_f(y,\xi)\,d\xi
+       \leq C e^{-bU}
+\end{equation}
+whenever the row is integrable. Use the parameters for rate $s$.
+With $a=y/(\sigma U)$ and $\delta=(2-\sigma)/4$, take
+\[
+ w(t)=f(x+ta)e^{-\pi|x+ta-y|^2},\qquad F(t)=|x+ta|^2.
+\]
+The third absolute moment of $g$ bounds the derivatives of $f$
+through order three by Fourier inversion. For $|y|$ large,
+$|a|\leq1$ and $2L\leq\delta|y|$. If $|x-y|\leq\delta|y|$, then
+on $[-L,L]$ we have $2|x+ta-y|\leq(2-\sigma)|y|$, so
+$F'(t)=2\langle x+ta,a\rangle\geq1$.
+The segment is in the region of fixed sign, as
+$|x+ta|\geq |y|-3\delta|y|/2>|y|/4$. A zero there forces both
+$w=0$ and $w'=0$. The interval estimate applies.
+
+For $|x-y|>\delta|y|$, the left side of the interval estimate is
+bounded by $C e^{-\pi\delta^2 U/8}e^{-\pi|x-y|^2/8}$.
+Indeed $|x+ta-y|\geq|x-y|/2$, and the polynomial factors from
+differentiating the Gaussian are absorbed by one Gaussian factor
+after squaring. Integrate in $x$. By translation invariance each
+integrated interval energy equals the interval length times the
+squared $L^2$ norm of the indicated directional derivative of
+$f(x)e^{-\pi|x-y|^2}$. Plancherel gives
+\[
+  \int \left(2Jk\,p^4+2J\eta-2L\,p^6\right)m_f(y,\xi)\,d\xi
+     \leq C_1 e^{-\pi\delta^2 U/8},\qquad
+   p=\frac{2\pi\langle\xi,y\rangle}{\sigma U}.
+\]
+Multiply by $\sigma^6 U^5/(2L(2\pi)^6)$. The fourth-power term is
+at least $sUZ$ by the rate inequality and the sixth-power term
+is $-\langle\xi,y\rangle^6/U\geq-WZ$ by Cauchy--Schwarz.
+This proves \eqref{eq:row} with
+$c=\sigma^6 J\eta/(L(2\pi)^6)$ after decreasing the exponential
+rate to absorb $U^5$.
+
+Applying this argument to $g$ interchanges $U,W$, replaces $s$
+by $1/s$ and gives its own $c',b'>0$. All terms in the two rows
+are absolutely integrable on the product space. In fact
+$Z\leq U^2W^2$ and the polynomial weights are bounded by a constant
+times $U^5+W^5$. For the first of these use
+\[
+   \int m_f(y,\xi)\,d\xi
+       =\int |f(x)|^2 e^{-2\pi|x-y|^2}\,dx
+\]
+and the squared tenth moment of $f$. For the second interchange
+the variables and use the squared tenth moment of $g$.
+\checkref{\src{WinTile.lean}, \src{WinAxis.lean}, \src{WinAll.lean},
+\src{WinPower.lean}, \src{WinPrice.lean}, \src{WinEstimate.lean},
+\src{ExpRows.lean} and \src{ExpBound.lean}.}
+
+For a nonnegative integer $n$ put $G_n(t)=\min(e^t,n+1)$. Multiply
+the first row by $G_n(\alpha U)$ and the second by
+$sG_n(\beta W)$, with $\alpha=s\beta$ and $\beta>0$ sufficiently
+small for both row estimates. The mixed factor in their sum is
+\[
+ (sU-W)\big(G_n(\alpha U)-G_n(\beta W)\big) Z\,m_f(y,\xi)\ \geq\ 0
+\]
+because the arguments of the two increasing functions have difference
+$\beta(sU-W)$. The two remaining diagonal terms are nonnegative.
+This is why reciprocal rates work without subtracting two infinite
+integrals. Choose $\alpha<b$, $\beta<b'$. On the large-radius regions
+\eqref{eq:row} and its partner bound the integrals of the capped
+rows above uniformly in $n$ by integrating the remaining Gaussian.
+On the bounded-radius regions the multipliers are bounded independently
+of $n$, so absolute integrability suffices. The sum therefore bounds
+the two diagonal integrals uniformly. Monotone convergence, absorbing
+the part with $U<1$ into the unweighted integral, gives
+$\iint e^{\alpha U}m_f(y,\xi)\,dy\,d\xi<\infty$.
+Use the preceding Plancherel identity and restrict $y$ to
+$|y-x|<1$. There $U\geq |x|^2/2-1$, so
+$\int e^{\alpha |x|^2/2}|f(x)|^2\,dx<\infty$.
+The reciprocal estimate gives the corresponding conclusion for $g$
+with $\beta$.
+
+Both functions are bounded and Lipschitz by inversion and the
+moment bounds. Enlarge a common Lipschitz constant $M>0$ to dominate
+both suprema. A value of modulus $t>0$ at $x$ bounds the modulus
+below by $t/2$ on the ball of radius $t/(2M)\leq1$ there.
+Every point $z$ of that ball has $|z|^2\geq |x|^2/2-1$. The weighted
+integral therefore bounds $t^{d+2} e^{\alpha|x|^2/4}$ for $f$
+and $t^{d+2}e^{\beta|x|^2/4}$ for $g$. Both sides now have strictly
+positive pointwise Gaussian rates.
+
+\checkref{\src{ExpGate.lean}, \src{ExpSwap.lean}, \src{ExpUniform.lean},
+\src{ExpTransfer.lean} and \src{gaussian_pair} in \src{ExpPoint.lean}.}
+
+\subsection{An independent inequality for radial Fourier pairs}
+If $h$ and $\ft h$ have positive Gaussian rates and $h$ is continuous
+and radial, their radial profiles are entire in the squared-radius
+variable. Write $F(|x|^2)=h(x)$ and $J(|x|^2)=\ft h(x)$.
+The formal construction uses the Fourier integral on a complex line
+in a unit direction. Evenness permits descent through the squaring
+map. Let $K_F$ be the supremum of the real $k$ for which
+$|F(t)|\leq C e^{-kt}$ for $t\geq0$ with some $C\geq1$. Define
+$K_J$ in the same way. The endpoint bound itself need not be attained.
+For the positive real zeros let $\delta_F$ be the lower uniform
+density counted with multiplicity. The condition at level $\delta$
+is that for every $0<a<\delta$ there exists $L>0$ such that every
+closed interval $[x-t,x+t]$ with $x\geq t\geq L$ contains at least
+$2at$ positive real zeros counted with multiplicity.
+We use the divisor convention in which an identically zero profile
+contributes zero to this count. Thus positive lower density excludes
+every constant profile, including zero.
+See \src{LowerDensity.nonzero} in \src{Sharpness/TypeBound.lean}
+and the generalization \src{LowerDensity.nonconstant} with the
+boundary test \src{zero_threshold_control} in \src{ZeroControl.lean}.
+
+\begin{theorem}[Radial inequality]\label{th:radial}
+For a nonzero continuous radial Fourier pair in positive dimension with
+positive pointwise Gaussian rates and positive lower uniform
+densities as above, the optimal rates and densities are finite and
+\[
+ \frac{K_F K_J}{\pi^2}+\delta_F\delta_J\leq1 .
+\]
+\end{theorem}
+\begin{proof}
+For $0<l<K_J$, use inversion and complete the square in the
+direction of a unit vector. The complexified inverse integral at
+a line coordinate $w$ is bounded by a constant times
+$\exp(\pi^2|\Im w|^2/l)$. Taking $w^2=z$ gives
+\[
+  |F(z)|\leq C_l \exp\!\left(\frac{\pi^2}{2l}
+                         (|z|-\Re z)\right).
+\]
+The direct Fourier integral gives the corresponding bound for $J$
+using $0<k<K_F$. Neither profile is identically zero. Jensen's
+formula on circles about a nonzero value of $F$ gives $O_l(R)$
+zeros of $F$ in $[0,R]$, by taking an outer radius between $3R$
+and $4R$ for large $R$. Each counted zero contributes at least
+$\log(3/2)$ since its distance from the center is at most $2R$.
+More precisely the upper bound is $O_l(1)+C R/l$ with $C$
+independent of $l$. This gives finite density, and if $K_J$ were
+infinite we could send $l$ to infinity after $R$, contradicting
+$\delta_F>0$. Applying this argument with $J$ as the counted profile
+gives finite $\delta_J$ and $K_F$. The uniform lower bounds hold at
+the supremal density by their definition using strictly smaller
+test levels.
+
+We claim for $0<\theta<\pi$ that
+\begin{equation}\label{eq:indicator}
+ K_F\cos\theta+\frac{\pi^2}{2K_J}(1-\cos\theta)
+       \geq\pi\delta_F\sin\theta .
+\end{equation}
+If it failed, choose $0<b<\pi\delta_F$ leaving the reverse inequality
+strict with $b$ in place of $\pi\delta_F$. By continuity take
+$l<K_J$ so near $K_J$ that
+\[
+ k\cos\theta+\frac{\pi^2}{2l}(1-\cos\theta)<b\sin\theta
+\]
+for all $k<K_F$ sufficiently close to $K_F$. This choice includes
+obtuse $\theta$. The entire function $T(z)=F(z)e^{kz}$ is bounded
+on the positive ray and bounded by $C_l e^{b|\Im z|}$ on the two
+rays at angles $\pm\theta$. In the upper sector apply the maximum
+principle to $T(z)e^{ibz}$ with an additional factor
+$\exp(-\tau(e^{-i\theta/2}z)^p)$ for $1<p<\pi/\theta$ and
+$\tau>0$, using the branch about the positive axis. The real part
+of the power is at least $|z|^p\cos(p\theta/2)>0$ off the vertex.
+It dominates exponential type on large arcs. Let the outer radius
+increase to infinity and then let $\tau$ decrease to zero.
+In the lower sector use $T(z)e^{-ibz}$ and rotate by
+$e^{i\theta/2}$ in the added factor. We obtain
+$|T(z)|\leq C_k e^{b|\Im z|}$ throughout $|\arg z|\leq\theta$.
+
+Fix $b/\pi<a<\delta_F$ and $0<\epsilon<\sin\theta$. For $x>0$ the
+disk of radius $R=\epsilon x$ about $x$ lies in the two sectors,
+since its angular deviation is at most $\arcsin\epsilon$.
+The circular mean of $\log|T|$ there is at most
+$\log C_k+2bR/\pi$. For $L\leq t\leq R$ with $L$ sufficiently
+large, the disk of radius $t$ contains at least $2at$ zeros
+counted with multiplicity, using $[x-t,x+t]$. The exponential
+factor preserves these zeros. For $T(x)\ne0$, Jensen's formula
+with integrated count $\int_0^R n(t)\,dt/t$ gives
+\[
+  \log|T(x)|\leq\log C_k + 2bR/\pi - 2a(R-L).
+\]
+Boundary zeros do not change the integral. The corresponding modulus
+bound holds at a zero as well. This makes $k+2\epsilon(a-b/\pi)$
+a decay rate for $F$, enlarging the constant on the initial compact
+interval. The gain is independent of $k$, a contradiction as
+$k$ approaches $K_F$.
+
+Put $C=\pi^2/(2K_J)$. Inequality~\eqref{eq:indicator} bounds
+$(C-K_F)\cos\theta+\pi\delta_F\sin\theta$ by $C$. Since the
+second coordinate is positive, the maximum over $0<\theta<\pi$
+is the length of $(C-K_F,\pi\delta_F)$. Squaring yields
+\[
+  \delta_F^2\leq\frac{K_F}{K_J}
+                  \left(1-\frac{K_FK_J}{\pi^2}\right).
+\]
+The parenthesis is positive. Apply this estimate to the reverse
+Fourier pair, multiply the two bounds and take square roots.
+\end{proof}
+\checkref{In \src{Sharpness/}, see \src{Profiles.lean}, \src{TypeBound.lean},
+\src{Jensen.lean}, \src{Phragmen.lean}, \src{Density.lean} and
+\src{Sector.lean}. The full statement is \src{Sharpness.radial_density}
+in \src{Sharpness/Radial.lean}.}
+
+Sharpness is checked by \src{Sharpness.radial_equality} in
+\src{Sharpness/Equality.lean}. For $k,\delta>0$ with
+$k^2+(\pi\delta)^2=\pi^2$, the function
+$e^{-k|x|^2}\sin(\pi\delta |x|^2)$ has both optimal rates $k$
+and both densities $\delta$. Indeed put $\alpha=k-i\pi\delta$.
+At squared radius $t$ the transform is
+\[
+ \Im\left[(\pi/\alpha)^{d/2}\exp(-\pi^2 t/\alpha)\right]
+   =e^{-kt}\sin\big((d/2)\arg(\pi/\alpha)-\pi\delta t\big),
+\]
+by evenness and the Gaussian formula, with the power taken on the
+right half-plane. Both sine factors have simple real zeros spaced
+$1/\delta$ apart and attain modulus one arbitrarily far along the
+positive axis. One choice is $k=4\pi/5$ and $\delta=3/5$.
+
+\begin{corollary}\label{cor:mesh}
+The second arithmetic case cannot occur.
+\end{corollary}
+\begin{proof}
+The two profiles take value one at zero. Every sufficiently large
+positive real zero has multiplicity at least two. Indeed the real
+profile has a fixed weak sign on a neighborhood, so its derivative
+along the real axis vanishes there at the zero, and that derivative
+equals the complex derivative. Discarding finitely many initial zeros
+leaves meshes with the same gap bounds. An interval of length $2t$
+far enough along a mesh of gap $A$ contains at least $2t/A-1$ mesh
+points. To cover intervals starting earlier, subtract the initial
+length up to the first retained point before applying this estimate.
+The resulting loss in the count is bounded independently of the
+interval. Thus $\delta_F\geq2/A$ and $\delta_J\geq2/B$.
+Theorem~\ref{th:radial} and $K_FK_J>0$ give $4/(AB)<1$, contrary to
+\eqref{eq:prod}.
+\end{proof}
+\checkref{\src{Sharpness/Mesh.lean}, \src{Sharpness.radial_mesh},
+\src{ExpZeros.lean} and \src{ExpExclude.lean}.}

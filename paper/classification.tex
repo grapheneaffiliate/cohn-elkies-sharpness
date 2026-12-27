@@ -1,0 +1,118 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=29mm,top=27mm,bottom=28mm,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,tabularx}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{112B45}
+\definecolor{accent}{HTML}{096760}
+\definecolor{muted}{HTML}{475969}
+\usepackage[unicode,colorlinks,allcolors=accent,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Sharpness of the Cohn--Elkies bound in dimensions at least three},
+ pdfauthor={Timothy McGirl},pdfsubject={A formal proof of the 8 and 24 classification in Lean 4}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}McGirl\quad / \quad Cohn--Elkies sharpness}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Formal proof \quad 1.0.0}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ft}{\widehat}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\sep}{\operatorname{sep}}
+\newcommand{\LP}{B}
+\newcommand{\rh}{\overline{\rho}}
+\newcommand{\BR}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\tagline}[1]{\par\noindent{\sffamily\bfseries\small\color{accent}#1}\par}
+\newcommand{\src}[1]{{\color{ink}\small\nolinkurl{#1}}}
+\newcommand{\checkref}[1]{\par\smallskip{\raggedright\noindent{\sffamily\footnotesize\color{accent}Lean}\enspace{\small #1}\par}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+\thispagestyle{plain}
+\tagline{SPHERE PACKING \quad / \quad FORMAL PROOF \quad / \quad PREPRINT}
+\vspace{12pt}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}\noindent
+Sharpness of the Cohn--Elkies bound\\[3pt]in dimensions at least three\par}
+\vspace{8pt}
+{\large\noindent Timothy McGirl\par}
+{\small\color{muted}\noindent Version 1.0.0 \enspace 27 December 2026 \enspace Lean 4.37.1 \enspace Reserved DOI 10.5281/zenodo.25682963\par}
+\vspace{12pt}
+{\color{accent}\hrule height 1.1pt}
+\vspace{12pt}
+\noindent
+For each integer dimension $d\geq3$ and separation $r>0$, let
+$D_d(r)$ be the supremum of upper number densities of sphere packings
+and let $\LP_d(r)$ be the infimum of the two-point Fourier bounds of
+Cohn and Elkies. We prove $D_d(r)\leq\LP_d(r)$ and classify equality.
+\[
+ \boxed{\quad D_d(r)=\LP_d(r)\quad\Longleftrightarrow\quad d=8\ \text{or}\ d=24
+          \qquad (r>0).\quad}
+\]
+Equality also classifies periodic extremizers and the configurations
+in the support of stationary laws of extremal intensity. The conclusion
+for a general deterministic packing is weaker. A sharp packing has a
+translated limit of lattice form, although the packing itself can fail
+to be a lattice. A finite version controls the fraction of centers that
+fail a prescribed two-way local comparison.
+
+The proof of necessity first obtains a configuration with simultaneous
+constraints on its differences and its spectrum. A periodicity argument
+gives a finite motif and two sets of squared lengths. These sets force
+either an arithmetic restriction on the rank or two meshes of double
+zeros of a radial Fourier pair. In the latter case the geometry gives
+a product of gap bounds equal to four, while the analytic estimate
+requires a product strictly greater than four. The sharp examples use
+the sphere-packing constructions of Viazovska and of Cohn, Kumar,
+Miller, Radchenko and Viazovska.
+
+\medskip
+\tagline{How to read the proof}
+\noindent
+The accompanying Lean sources are the complete proof. This guide links
+each reduction to its verification. Some arguments in the guide
+use continuum estimates where the formal proof supplies finite bounds.
+The work is AI-assisted. We make no claim of historical priority or external
+peer review.\par
+\medskip
+\newcommand{\route}[1]{%
+  \noindent\hyperref[sec:#1]{\textcolor{accent}{\ref*{sec:#1}}\quad
+  \nameref*{sec:#1}}\nobreak\hfill\pageref{sec:#1}\par}
+{\small\sffamily\color{ink}
+\route{statements}
+\route{geometry}
+\route{analysis}
+\route{ranks}
+\route{rigidity}
+\route{classes}
+\route{replay}
+}
+\newpage
+\input{statements}
+\input{geometry}
+\input{analysis}
+\input{ranks}
+\input{rigidity}
+\input{functions}
+\input{replay}
+\clearpage
+\input{references}
+\end{document}

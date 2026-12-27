@@ -1,0 +1,11 @@
+* -text
+*.lean diff
+*.py diff=python
+*.sh diff
+*.tex diff=tex
+*.md diff
+*.toml diff
+*.json diff
+*.cff diff
+*.sha256 diff
+*.txt diff
