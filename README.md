@@ -1,4 +1,4 @@
-# The 8-and-24 theorem
+# Sharpness of the Cohn–Elkies bound in dimensions at least three
 
 For sphere packing in dimensions three and higher, the **Cohn–Elkies bound is sharp exactly in dimensions 8 and 24**.
 
@@ -8,13 +8,14 @@ For sphere packing in dimensions three and higher, the **Cohn–Elkies bound is 
 
 [Theorem in Lean](Lean/SharpPair.lean) · [Definitions and quantifiers](Lean/ExplicitClassification.lean) · [Proof guide](THEOREMS.md) · [Verification record](audit/RUNS.md)
 
-## Why other dimensions appear in the proof
+## Scope of the classification
 
-The proof has two parts. It shows that the $E_8$ and Leech lattices
-attain the bound in dimensions 8 and 24. It also rules out equality
-in every other dimension from 3 onward. The published paper’s title,
-*Sharpness of the Cohn–Elkies bound in dimensions at least three*,
-describes the full range of that comparison.
+This theorem compares the optimal density of arbitrary sphere packings
+with the optimal two-point Fourier bound. The proof establishes equality
+in dimensions 8 and 24 and strict inequality in every other dimension
+from 3 onward. The separate result *Why eight and twenty-four?*
+classifies the solutions of a system of theta and modular equations.
+Those equations alone do not classify sphere packings.
 
 ## Exact statement
 
@@ -147,7 +148,7 @@ They measure verification only.
 
 The [Zenodo record](https://doi.org/10.5281/zenodo.25682963) preserves
 the paper, proof archive and [SHA-256 checksums](https://zenodo.org/records/25682963/files/SHA256SUMS.txt?download=1).
-Download all three files to an empty directory. To verify the original
+The original filenames use the project name `8and24`. Download all three files to an empty directory. To verify the original
 archive and all extracted sources, run
 
 ```sh
@@ -164,11 +165,10 @@ own byte representation.
 
 ## Citation and rights
 
-Timothy McGirl (2026). *Sharpness of the Cohn–Elkies bound in dimensions at
-least three*. Version 1.0.0, preprint and Lean 4 proof. Zenodo.
+Timothy McGirl (2026). *Sharpness of the Cohn–Elkies bound in dimensions at least three*. Version 1.0.0, preprint and Lean 4 proof. Zenodo.
 [doi:10.5281/zenodo.25682963](https://doi.org/10.5281/zenodo.25682963)
 
-[Citation file](CITATION.cff) · [GitHub release](https://github.com/grapheneaffiliate/8-and-24/releases/tag/v1.0.0) · [Manuscript source](paper/classification.tex) · [Attribution](NOTICE)
+[Citation file](CITATION.cff) · [GitHub release](https://github.com/grapheneaffiliate/cohn-elkies-sharpness/releases/tag/v1.0.0) · [Manuscript source](paper/classification.tex) · [Attribution](NOTICE)
 
 All rights reserved in original material as detailed in [LICENSE](LICENSE).
 Third-party code and data keep their [own terms](NOTICE), including

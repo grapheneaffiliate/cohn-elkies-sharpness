@@ -6,7 +6,7 @@ import json
 from dependencies import require
 
 TITLE = "Sharpness of the Cohn–Elkies bound in dimensions at least three"
-REPO = "https://github.com/grapheneaffiliate/8-and-24"
+REPO = "https://github.com/grapheneaffiliate/cohn-elkies-sharpness"
 VERSION = "1.0.0"
 DAY = "2026-12-27"
 RELEASE = REPO + "/releases/tag/v" + VERSION

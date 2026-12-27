@@ -25,7 +25,7 @@
   "notes": "All rights reserved in original material to the extent protected by law. The adapted Sphere-Packing-Lean sources retain Apache 2.0 and Rupert Li’s tables retain CC BY 4.0. See LICENSE and NOTICE in the source archive.",
   "related_identifiers": [
     {
-      "identifier": "https://github.com/grapheneaffiliate/8-and-24/releases/tag/v1.0.0",
+      "identifier": "https://github.com/grapheneaffiliate/cohn-elkies-sharpness/releases/tag/v1.0.0",
       "relation": "isIdenticalTo"
     }
   ],
